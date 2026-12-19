@@ -8,6 +8,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import Explore from "./pages/Explore";
+import CreateReport from "./pages/CreateReport";
 import NotFound from "./pages/NotFound";
-function AppLayout(){return <><Navbar/><Routes><Route path="/" element={<Home/>}/><Route path="/explore" element={<Explore/>}/><Route path="/login" element={<Login/>}/><Route path="/register" element={<Register/>}/><Route element={<ProtectedRoute/>}><Route path="/dashboard" element={<Dashboard/>}/></Route><Route element={<ProtectedRoute allowedRoles={["admin"]}/> }><Route path="/admin" element={<AdminDashboard/>}/></Route><Route path="*" element={<NotFound/>}/></Routes></>;}
+function AppLayout(){return <><Navbar/><Routes><Route path="/" element={<Home/>}/><Route path="/explore" element={<Explore/>}/><Route path="/login" element={<Login/>}/><Route path="/register" element={<Register/>}/><Route element={<ProtectedRoute/>}><Route path="/dashboard" element={<Dashboard/>}/><Route path="/dashboard/create-report" element={<CreateReport/>}/></Route><Route element={<ProtectedRoute allowedRoles={["admin"]}/> }><Route path="/admin" element={<AdminDashboard/>}/></Route><Route path="*" element={<NotFound/>}/></Routes></>;}
 export default function App(){return <BrowserRouter><AuthProvider><AppLayout/></AuthProvider></BrowserRouter>;}
