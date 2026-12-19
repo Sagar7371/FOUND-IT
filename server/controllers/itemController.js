@@ -20,7 +20,7 @@ export async function createItem(req, res, next) {
     if (!allowedTypes.includes(type)) return res.status(400).json({ success: false, message: "Choose whether the item was lost or found." });
     if (title.length < 3 || title.length > 100) return res.status(400).json({ success: false, message: "Title must be between 3 and 100 characters." });
     if (description.length < 10 || description.length > 2000) return res.status(400).json({ success: false, message: "Description must be between 10 and 2000 characters." });
-    if (!category || !location || !eventDate || Number.isNaN(new Date(eventDate).getTime())) {
+    if (!allowedCategories.includes(category) || !location || !eventDate || Number.isNaN(new Date(eventDate).getTime())) {
       return res.status(400).json({ success: false, message: "Category, location, and a valid date are required." });
     }
     if (new Date(eventDate) > new Date()) return res.status(400).json({ success: false, message: "Date cannot be in the future." });
@@ -53,7 +53,7 @@ export async function listItems(req, res, next) {
     const pageSize = Math.min(30, Math.max(1, Number.parseInt(limit, 10) || 12));
     const sortBy = sort === "oldest" ? { createdAt: 1 } : sort === "event-date" ? { eventDate: -1 } : { createdAt: -1 };
     const [items, total] = await Promise.all([
-      Item.find(filter).populate("owner", "name").sort(sortBy).skip((pageNumber - 1) * pageSize).limit(pageSize).lean(),
+      Item.find(filter).select("-contactPhone").populate("owner", "name").sort(sortBy).skip((pageNumber - 1) * pageSize).limit(pageSize).lean(),
       Item.countDocuments(filter)
     ]);
     res.json({ success: true, items, pagination: { page: pageNumber, limit: pageSize, total, pages: Math.ceil(total / pageSize) } });
@@ -63,7 +63,7 @@ export async function listItems(req, res, next) {
 export async function getItem(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ success: false, message: "Item not found." });
-    const item = await Item.findById(req.params.id).populate("owner", "name");
+    const item = await Item.findById(req.params.id).select("-contactPhone").populate("owner", "name");
     if (!item) return res.status(404).json({ success: false, message: "Item not found." });
     res.json({ success: true, item });
   } catch (error) { next(error); }
