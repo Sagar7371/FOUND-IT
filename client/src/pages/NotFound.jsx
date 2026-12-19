@@ -1,0 +1,2 @@
+import { Link } from "react-router-dom";
+export default function NotFound(){return <main className="auth-page"><section className="auth-card not-found"><div className="eyebrow">404 — PAGE NOT FOUND</div><h1>This page isn't here.</h1><p className="muted">The page may have moved or the address may be incorrect.</p><Link className="btn btn-primary btn-large" to="/">Back to home</Link></section></main>;}
