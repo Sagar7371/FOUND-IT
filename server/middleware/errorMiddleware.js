@@ -12,7 +12,12 @@ export function errorHandler(error, req, res, next) {
     message = error.issues.map((issue) => issue.message).join(", ");
   } else if (error.code === 11000) {
     status = 409;
-    message = "An account with this email already exists.";
+    message = "A record with this value already exists.";
+  } else if (error.name === "MulterError") {
+    status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+    message = error.code === "LIMIT_FILE_SIZE" ? "Image must be 5 MB or smaller." : error.message;
+  } else if (error.message?.includes("Only JPG, PNG, and WEBP")) {
+    status = 400;
   }
 
   if (process.env.NODE_ENV !== "production") console.error(error);
