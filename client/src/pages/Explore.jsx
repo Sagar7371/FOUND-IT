@@ -1,0 +1,2 @@
+import { PackageSearch } from "lucide-react";
+export default function Explore(){return <main className="dashboard-page section-wrap"><div className="eyebrow">COMMUNITY LISTINGS</div><h1>Explore items</h1><p className="muted">Browse lost and found reports shared by the community.</p><section className="empty-state"><span className="empty-icon"><PackageSearch size={34}/></span><h2>Listings are coming soon</h2><p>Once reports are enabled, you’ll be able to search and filter items here.</p></section></main>;}
