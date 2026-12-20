@@ -1,16 +1,62 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Search, ShieldCheck, HeartHandshake, PackageSearch, MapPin, Sparkles } from "lucide-react";
-const features = [
-  { icon: <PackageSearch/>, title: "Report in seconds", text: "Share a lost or found item with clear details and a photo." },
-  { icon: <Search/>, title: "Search with ease", text: "Explore community reports and narrow results by category or location." },
-  { icon: <ShieldCheck/>, title: "Safer reunions", text: "A secure account system helps keep conversations and reports organized." }
+import { ArrowRight, Bell, CalendarDays, Camera, CheckCircle2, GraduationCap, HeartHandshake, KeyRound, MapPin, Package, Search, ShieldCheck, Sparkles, TrainFront, Users, Wallet, Glasses, Headphones, Backpack } from "lucide-react";
+
+const reports = [
+  { title: "Wallet", place: "College Campus", date: "Dec 6, 2026", type: "Found", image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=700&q=85", icon: Wallet },
+  { title: "AirPods", place: "Railway Station", date: "Dec 5, 2026", type: "Lost", image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=85", icon: Headphones },
+  { title: "Backpack", place: "Bus Stand", date: "Dec 4, 2026", type: "Found", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85", icon: Backpack },
+  { title: "Spectacles", place: "College Campus", date: "Dec 3, 2026", type: "Lost", image: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&q=85", icon: Glasses }
 ];
+const features = [
+  { icon: Camera, title: "Report with Photos", text: "Add clear photos of lost or found items" },
+  { icon: Search, title: "Smart Matching", text: "Find exact matches using AI" },
+  { icon: MapPin, title: "Location-Based Search", text: "Discover items near you" },
+  { icon: ShieldCheck, title: "Secure & Verified", text: "Trusted claim process" },
+  { icon: Bell, title: "Real-Time Alerts", text: "Get instant notifications" },
+  { icon: Users, title: "Admin Monitoring", text: "Prevent fraud & misuse" }
+];
+
 export default function Home() {
-  return <main>
-    <section className="hero section-wrap"><div className="hero-copy"><div className="eyebrow"><Sparkles size={15}/> COMMUNITY-POWERED LOST & FOUND</div><h1>Lost something?<br/><span>Let's bring it</span> back.</h1><p className="hero-text">A simple way to report lost belongings, share found items, and reconnect people with what matters.</p><div className="hero-actions"><Link className="btn btn-primary btn-large" to="/register">Get started <ArrowRight size={18}/></Link><Link className="btn btn-outline btn-large" to="/explore"><Search size={18}/> Explore items</Link></div><div className="trust-line"><ShieldCheck size={16}/> Built for communities. Designed for safer connections.</div></div>
-    <div className="hero-visual"><div className="visual-orbit orbit-one"></div><div className="visual-orbit orbit-two"></div><div className="hero-illustration"><div className="illustration-circle"><PackageSearch size={88} strokeWidth={1.2}/></div><div className="illustration-spark spark-a">✦</div><div className="illustration-spark spark-b">✧</div></div><div className="floating-card card-top"><span className="mini-icon"><MapPin size={18}/></span><div><b>Location matters</b><small>Search around your area</small></div></div><div className="floating-card card-bottom"><span className="mini-icon green"><HeartHandshake size={18}/></span><div><b>Back where it belongs</b><small>One community, many connections</small></div></div></div></section>
-    <section className="features section-wrap" id="how-it-works"><div className="section-heading"><div className="eyebrow">A BETTER WAY TO RECONNECT</div><h2>Small reports. <span>Big relief.</span></h2><p>Everything you need to make the search a little easier.</p></div><div className="feature-grid">{features.map(item=><article className="feature-card" key={item.title}><div className="feature-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
-    <section className="cta-band section-wrap"><div><h2>Make someone's day a little better.</h2><p>Join FindIt and help lost things find their way home.</p></div><Link className="btn btn-white" to="/register">Join FindIt <ArrowRight size={17}/></Link></section>
-    <footer className="footer section-wrap"><Link to="/" className="brand"><span className="brand-mark">F</span><span>Find<span className="brand-accent">It</span></span></Link><span>© {new Date().getFullYear()} FindIt. Built for community.</span></footer>
+  return <main className="home-page">
+    <section className="findit-hero">
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <div className="hero-pill"><Sparkles size={14} fill="currentColor"/> Smart Lost & Found Platform</div>
+          <h1>Lost Something?<br/>Let’s <span>Find It</span> Together.</h1>
+          <p>Report lost items, discover found belongings,<br className="desktop-break"/> and reconnect with what matters.</p>
+          <div className="hero-actions">
+            <Link className="findit-btn findit-btn-primary" to="/dashboard/create-report"><SendIcon/> Report Lost Item <ArrowRight size={16}/></Link>
+            <Link className="findit-btn findit-btn-outline" to="/dashboard/create-report?type=found"><Package size={17}/> Report Found Item</Link>
+          </div>
+        </div>
+        <div className="hero-art" aria-label="Illustration of a magnifying glass searching for belongings">
+          <div className="hero-scene-blur"/>
+          <div className="hero-item item-wallet"><Wallet size={29}/></div>
+          <div className="hero-item item-phone"><Package size={28}/></div>
+          <div className="hero-item item-key"><KeyRound size={29}/></div>
+          <div className="hero-item item-earbuds"><Headphones size={29}/></div>
+          <div className="magnifier"><div className="magnifier-glass"><BriefcaseIcon/></div><div className="magnifier-handle"/></div>
+          <div className="hero-hand-note">Because<br/>Every Item<br/>Matters...</div>
+        </div>
+      </div>
+      <div className="hero-corner hero-corner-left"/><div className="hero-corner hero-corner-right"/>
+    </section>
+
+    <section className="feature-ribbon" aria-label="FindIt features">
+      <div className="feature-ribbon-inner">{features.map(({icon: Icon,title,text}) => <div className="ribbon-feature" key={title}><span className="ribbon-icon"><Icon size={20} fill={title === "Smart Matching" ? "none" : "currentColor"}/></span><span><b>{title}</b><small>{text}</small></span></div>)}</div>
+    </section>
+
+    <section className="recent-section">
+      <div className="recent-heading"><div><h2>Recent Reports</h2><p>Check out the latest lost and found items in your area.</p></div><Link to="/explore" className="view-all-link">View All Items <ArrowRight size={16}/></Link></div>
+      <div className="recent-layout">
+        <div className="recent-cards">{reports.map(({title,place,date,type,image,icon: Icon}) => <Link to="/explore" className="recent-card" key={title}><div className="recent-image"><img src={image} alt={title}/><span className={type.toLowerCase()+"-tag"}>{type}</span></div><div className="recent-card-info"><b><Icon size={13}/>{title}</b><span><MapPin size={12}/>{place}</span><span><CalendarDays size={12}/>{date}</span></div></Link>)}</div>
+        <div className="reunite-card"><div className="reunite-pin"><MapPin size={36}/></div><div><h3>Together,<br/>Let’s Reunite!</h3><p>A smarter way to recover<br/>your lost belongings.</p><Link to="/register">Join FindIt Today <ArrowRight size={14}/></Link></div></div>
+      </div>
+    </section>
+
+    <section className="trust-strip"><div className="trust-brand"><GraduationCap size={24}/><b>IIT</b></div><div className="trust-brand"><TrainFront size={24}/><b>Railway</b></div><span className="trust-divider"/><p>Trusted by students, travelers and communities</p><span className="trust-divider"/><div className="trust-brand"><GraduationCap size={24}/><b>Universities</b></div><div className="trust-brand"><ShieldCheck size={24}/><b>Public Places</b></div></section>
+    <footer className="home-footer"><Link to="/" className="home-brand"><span className="home-brand-mark"><Search size={22}/></span>FindIt</Link><span>© 2026 FindIt — Because every item matters.</span><div><Link to="/explore">Browse</Link><a href="#how-it-works">How It Works</a><a href="#contact">Contact</a></div></footer>
   </main>;
 }
+function SendIcon(){return <span className="send-glyph">➤</span>}
+function BriefcaseIcon(){return <Package size={66} strokeWidth={1.5}/>}
