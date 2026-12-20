@@ -42,7 +42,7 @@ export default function Home() {
       <div className="hero-corner hero-corner-left"/><div className="hero-corner hero-corner-right"/>
     </section>
 
-    <section className="feature-ribbon" aria-label="FindIt features">
+    <section className="feature-ribbon" id="how-it-works" aria-label="FindIt features">
       <div className="feature-ribbon-inner">{features.map(({icon: Icon,title,text}) => <div className="ribbon-feature" key={title}><span className="ribbon-icon"><Icon size={20} fill={title === "Smart Matching" ? "none" : "currentColor"}/></span><span><b>{title}</b><small>{text}</small></span></div>)}</div>
     </section>
 
@@ -55,7 +55,7 @@ export default function Home() {
     </section>
 
     <section className="trust-strip"><div className="trust-brand"><GraduationCap size={24}/><b>IIT</b></div><div className="trust-brand"><TrainFront size={24}/><b>Railway</b></div><span className="trust-divider"/><p>Trusted by students, travelers and communities</p><span className="trust-divider"/><div className="trust-brand"><GraduationCap size={24}/><b>Universities</b></div><div className="trust-brand"><ShieldCheck size={24}/><b>Public Places</b></div></section>
-    <footer className="home-footer"><Link to="/" className="home-brand"><span className="home-brand-mark"><Search size={22}/></span>FindIt</Link><span>© 2026 FindIt — Because every item matters.</span><div><Link to="/explore">Browse</Link><a href="#how-it-works">How It Works</a><a href="#contact">Contact</a></div></footer>
+    <footer className="home-footer" id="contact"><Link to="/" className="home-brand"><span className="home-brand-mark"><Search size={22}/></span>FindIt</Link><span>© 2026 FindIt — Because every item matters.</span><div><Link to="/explore">Browse</Link><a href="#how-it-works">How It Works</a><a href="#contact">Contact</a></div></footer>
   </main>;
 }
 function SendIcon(){return <span className="send-glyph">➤</span>}
