@@ -46,3 +46,60 @@
 .home-footer{width:min(1010px,calc(100% - 42px));margin:auto;min-height:58px;display:flex;align-items:center;justify-content:space-between;color:#817c97;font-size:9px}.home-footer .home-brand{font-size:16px}.home-footer .home-brand-mark{width:25px;height:25px}.home-footer>div{display:flex;gap:15px}.home-footer a{font-weight:650}
 @media(max-width:850px){.findit-navbar .nav-links{gap:5px}.findit-navbar .nav-links a{padding:7px 8px}.feature-ribbon-inner{grid-template-columns:repeat(3,1fr);row-gap:10px}.ribbon-feature:nth-child(3){border:0}.recent-layout{grid-template-columns:1fr}.reunite-card{min-height:130px}.trust-strip{gap:14px;flex-wrap:wrap}}
 @media(max-width:620px){.findit-navbar{height:60px}.findit-navbar .nav-inner{width:calc(100% - 28px)}.findit-navbar .nav-links{display:none}.findit-navbar .nav-actions{gap:6px}.findit-login,.findit-signup{padding:7px 12px}.home-brand{font-size:20px}.hero-inner{width:calc(100% - 34px);grid-template-columns:1fr;min-height:0;padding:28px 0 12px}.hero-copy{padding:0}.hero-copy h1{font-size:39px}.hero-art{height:210px;margin:4px -17px 0}.hero-hand-note{right:2%;font-size:13px}.hero-item{width:39px;height:39px}.hero-item svg{width:22px}.magnifier{transform:scale(.82) rotate(-12deg)}.desktop-break{display:none}.feature-ribbon{width:calc(100% - 26px);margin-top:9px}.feature-ribbon-inner{grid-template-columns:repeat(2,1fr);padding:10px 4px}.ribbon-feature{padding:5px 7px}.ribbon-feature:nth-child(3){border-right:1px solid #eeeaf7}.ribbon-feature:nth-child(even){border:0}.ribbon-feature b{font-size:8px}.ribbon-feature small{font-size:7px}.recent-section{width:calc(100% - 28px);margin-top:20px}.recent-heading{align-items:flex-start;gap:8px}.recent-heading h2{font-size:17px}.recent-heading p{font-size:8px;max-width:210px}.view-all-link{white-space:nowrap;padding:6px 9px;font-size:8px}.recent-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recent-image{height:105px}.recent-card-info{gap:6px}.recent-card-info b{font-size:9px}.recent-card-info span{font-size:8px}.reunite-card{padding:15px}.trust-strip{gap:12px;margin-top:20px}.trust-divider{display:none}.trust-strip p{width:100%;text-align:center;order:3}.trust-brand{font-size:9px}.home-footer{width:calc(100% - 30px);padding:14px 0;gap:10px;flex-wrap:wrap}.home-footer>div{width:100%;justify-content:space-between}}
+
+
+/* Layout refinement: use the available desktop width and keep navigation fixed */
+.findit-navbar{position:fixed!important;top:0;left:0;right:0;width:100%;height:64px;z-index:1000;box-shadow:0 2px 14px #2110520b}
+.findit-navbar .nav-inner{width: min(1760px, calc(100% - 64px));}
+.home-page{padding-top:64px}
+.findit-hero{min-height:310px}
+.hero-inner{width:min(1760px,calc(100% - 64px));min-height:310px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:34px}
+.hero-copy{padding:34px 0}
+.hero-copy h1{font-size:clamp(42px,3.5vw,64px);max-width:760px}
+.hero-copy p{font-size:14px;line-height:1.65}
+.hero-art{height:278px;width:100%}
+.hero-actions{gap:14px;margin-top:19px}
+.findit-btn{min-height:42px;padding:0 20px;font-size:12px;gap:10px;border-radius:24px}
+.feature-ribbon{width:min(1760px,calc(100% - 64px));margin-top:16px}
+.feature-ribbon-inner{padding:15px 12px}
+.ribbon-feature{padding:7px 16px;gap:12px}
+.ribbon-icon{width:40px;height:40px;flex-basis:40px}
+.ribbon-feature b{font-size:11px}.ribbon-feature small{font-size:9px}
+.recent-section{width:min(1760px,calc(100% - 64px));margin-top:27px}
+.recent-heading{margin-bottom:15px}
+.recent-heading h2{font-size:22px}.recent-heading p{font-size:11px}
+.view-all-link{padding:9px 17px;font-size:11px}
+.recent-layout{grid-template-columns:minmax(0,3.2fr) minmax(300px,1.35fr);gap:18px}
+.recent-cards{gap:16px}
+.recent-image{height:clamp(110px,9vw,165px)}
+.recent-card-info{padding:10px 12px 12px;gap:7px}
+.recent-card-info b{font-size:11px}.recent-card-info span{font-size:9px}
+.reunite-card{min-height:100%;padding:22px;gap:18px}
+.reunite-pin{width:78px;height:78px;flex-basis:78px}
+.reunite-card h3{font-size:clamp(18px,1.5vw,25px)}
+.reunite-card p{font-size:11px}.reunite-card a{font-size:10px;padding:8px 14px}
+.trust-strip{margin-top:22px;min-height:78px;gap:clamp(18px,3vw,48px)}
+.trust-strip p{font-size:12px}.trust-brand{font-size:12px}.trust-brand b{font-size:11px}
+.home-footer{width:min(1760px,calc(100% - 64px));min-height:70px;font-size:11px}
+@media(min-width:1500px){
+  .hero-inner{grid-template-columns: minmax(0,.95fr) minmax(0,1.15fr)}
+  .hero-art{height:300px}
+  .hero-copy h1{font-size:clamp(58px,3.2vw,72px)}
+  .recent-layout{grid-template-columns:minmax(0,3.3fr) minmax(360px,1.4fr)}
+}
+@media(max-width:850px){
+  .findit-navbar .nav-inner{width:calc(100% - 32px)}
+  .hero-inner,.feature-ribbon,.recent-section,.home-footer{width:calc(100% - 36px)}
+  .recent-layout{grid-template-columns:1fr}
+  .reunite-card{min-height:150px}
+}
+@media(max-width:620px){
+  .findit-navbar{height:60px}
+  .home-page{padding-top:60px}
+  .findit-navbar .nav-inner{width:calc(100% - 26px)}
+  .hero-inner{width:calc(100% - 34px);min-height:0}
+  .hero-art{height:210px}
+  .feature-ribbon,.recent-section,.home-footer{width:calc(100% - 28px)}
+  .recent-layout{grid-template-columns:1fr}
+  .recent-image{height:105px}
+}
