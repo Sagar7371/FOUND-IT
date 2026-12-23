@@ -195,3 +195,274 @@ html {
     padding-top: 92px;
   }
 }
+
+
+/* Polished logout action */
+.findit-nav-btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid #e4dcff;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(115deg, #6336df 0%, #4c25bd 100%);
+  box-shadow: 0 5px 14px #5528d72b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1px;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.findit-nav-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(115deg, #754cf0 0%, #5b31cf 100%);
+  box-shadow: 0 9px 20px #5528d74a;
+}
+.findit-nav-btn:active { transform: translateY(0) scale(.98); }
+.findit-nav-btn:focus-visible,.mobile-menu-toggle:focus-visible {
+  outline: 3px solid #a995ff;
+  outline-offset: 3px;
+}
+.mobile-menu-toggle,.mobile-menu-dashboard,.mobile-menu-logout,.mobile-menu-login,.mobile-menu-signup { display:none; }
+
+/* Consistent responsive layout and prevent horizontal overflow */
+html, body, #root { width:100%; min-height:100%; }
+body { overflow-x:hidden; }
+img,svg,video { max-width:100%; }
+button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
+.dashboard-page,.report-page,.explore-page,.admin-content { min-width:0; }
+.dashboard-page,.report-page { width:min(1160px,calc(100% - 48px)); margin-inline:auto; }
+.report-fields > *, .explore-toolbar > *, .dashboard-panel, .stat-card { min-width:0; }
+.findit-navbar .nav-inner { min-width:0; }
+.findit-navbar .nav-user { white-space:nowrap; }
+.findit-navbar .nav-user span { max-width:120px; overflow:hidden; text-overflow:ellipsis; }
+
+/* Tablet and phone navigation */
+@media (max-width: 760px) {
+  .findit-navbar { height:62px; }
+  .findit-navbar .nav-inner { width:calc(100% - 30px); }
+  .findit-navbar .nav-actions { margin-left:auto; }
+  .findit-navbar .nav-actions .nav-bell,
+  .findit-navbar .nav-actions .nav-user,
+  .findit-navbar .nav-actions .findit-nav-btn { display:none; }
+  .findit-navbar .nav-actions .findit-login,
+  .findit-navbar .nav-actions .findit-signup { display:none; }
+  .mobile-menu-toggle {
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    margin-left:9px;
+    border:1px solid #e7e0fa;
+    border-radius:12px;
+    background:#f7f4ff;
+    color:#5128c5;
+  }
+  .findit-navbar .nav-links {
+    display:none;
+    position:absolute;
+    top:calc(100% + 1px);
+    left:12px;
+    right:12px;
+    z-index:1001;
+    padding:12px;
+    border:1px solid #e9e2fb;
+    border-radius:0 0 17px 17px;
+    background:#fff;
+    box-shadow:0 16px 34px #20134a20;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+  }
+  .findit-navbar .nav-links.mobile-open { display:flex; }
+  .findit-navbar .nav-links a {
+    display:flex;
+    align-items:center;
+    min-height:43px;
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:13px;
+    color:#34275b;
+  }
+  .findit-navbar .nav-links a.active { background:#f0eaff; color:#5128c5; }
+  .mobile-menu-dashboard,.mobile-menu-login,.mobile-menu-signup {
+    display:flex!important;
+    align-items:center;
+    min-height:43px;
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:750;
+    color:#5128c5;
+    background:#f5f1ff;
+  }
+  .mobile-menu-signup { background:#5528d7; color:#fff!important; justify-content:center; }
+  .mobile-menu-logout {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:44px;
+    margin-top:6px;
+    border:0;
+    border-radius:11px;
+    color:#fff;
+    background:linear-gradient(110deg,#6336df,#4c25bd);
+    font-size:13px;
+    font-weight:800;
+    box-shadow:0 5px 14px #5528d72b;
+  }
+  .section-wrap,.dashboard-page,.report-page { width:calc(100% - 30px); }
+  .dashboard-page { padding-top:35px; padding-bottom:55px; }
+  .dashboard-heading { gap:12px; }
+  .dashboard-heading h1,.dashboard-page>h1 { font-size:clamp(24px,6vw,30px); line-height:1.2; overflow-wrap:anywhere; }
+  .dashboard-heading p,.dashboard-panel>p { font-size:13px; line-height:1.65; }
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stat-card { padding:15px; }
+  .stat-card strong { font-size:24px; }
+  .dashboard-panel { padding:20px 16px; }
+  .action-grid { grid-template-columns:1fr; }
+  .report-intro h1 { font-size:clamp(25px,6vw,33px); line-height:1.2; }
+  .report-form { width:100%; }
+  .item-detail-content h1 { font-size:clamp(25px,6vw,33px); overflow-wrap:anywhere; }
+  .admin-shell { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 480px) {
+  .home-brand { font-size:19px; }
+  .home-brand-mark { width:31px;height:31px; }
+  .stats-grid { grid-template-columns:1fr 1fr; gap:9px; }
+  .stat-card { padding:12px; }
+  .stat-card strong { font-size:21px; }
+  .stat-card small,.stat-label { font-size:10px; line-height:1.4; }
+  .role-pill { font-size:10px; padding:8px 10px; }
+  .empty-state { padding:42px 15px; }
+  .empty-state h2 { font-size:17px; }
+  .empty-state p { line-height:1.6; }
+  .report-intro { margin-top:25px; }
+  .report-form { padding:17px 13px; }
+  .report-fields input,.report-fields select,.report-fields textarea { font-size:16px; }
+  .form-stack input { font-size:16px; }
+  .explore-toolbar { padding:10px; gap:8px; }
+  .item-image-wrap { height:175px; }
+  .detail-info { grid-template-columns:1fr; gap:5px; }
+  .admin-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-panel { padding:13px; }
+  .admin-top-actions { gap:7px; }
+  .admin-topbar { min-width:0; }
+  .admin-table { min-width:680px; }
+  .home-page p,.home-page small,.home-page .landing-section-heading>p { line-height:1.65; }
+}
+
+/* Dark theme: follows device/browser appearance and also supports data-theme="dark". */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme:dark;
+    --ink:#e8edf7; --muted:#aab5c8; --line:#2b3549;
+  }
+  body { background:#0d1321; color:#e8edf7; }
+  .navbar,.findit-navbar { background:#111a2bF2; border-color:#28334a; }
+  .home-brand,.findit-navbar .nav-links a,.nav-user,.nav-bell { color:#edf1fb; }
+  .findit-navbar .nav-links a.active { color:#fff; }
+  .findit-nav-btn { border-color:#7658d5; }
+  .auth-page,.home-page { background:#0d1321; color:#edf1fb; }
+  .auth-card,.report-form,.dashboard-panel,.stat-card,.item-card,.explore-toolbar,
+  .admin-panel,.admin-search,.admin-filters label,.admin-table-panel {
+    background:#151f31; border-color:#2c3950; color:#e8edf7;
+  }
+  .auth-card h1,.dashboard-heading h1,.dashboard-page>h1,.dashboard-panel h2,
+  .stat-card strong,.item-card h3,.listing-heading h2,.item-detail-content h1,
+  .section-heading h2,.feature-card h3,.landing-section-heading h2,.about-copy h2,
+  .faq-item summary,.admin-panel-heading h3,.admin-welcome h2,.admin-topbar h1 {
+    color:#f0f4fc;
+  }
+  .muted,.dashboard-heading p,.dashboard-panel>p,.stat-label,.stat-card small,
+  .action-tile small,.item-description,.item-card-meta,.item-card-footer,
+  .report-intro p,.landing-section-heading>p,.feature-card p,.about-copy>p,
+  .safety-card p,.faq-item p,.admin-welcome p,.admin-panel-heading p,
+  .admin-mini-info small,.admin-footer { color:#aab6ca; }
+  .form-stack label,.report-fields label,.contact-field,.detail-facts { color:#c7d1e1; }
+  .form-stack input,.report-fields input,.report-fields select,.report-fields textarea,
+  .contact-field input,.filter-input,.search-field,.admin-search input,.admin-filters select {
+    color:#edf2fb; background:#101929; border-color:#35435b;
+  }
+  .form-stack input::placeholder,.report-fields input::placeholder,
+  .report-fields textarea::placeholder,.search-field input::placeholder { color:#8795ab; }
+  .form-error { background:#3a2028; border-color:#673440; color:#ffb8c2; }
+  .success-message { background:#153528; border-color:#286347; color:#9be4bd; }
+  .action-tile,.feature-card,.category-card,.step-card,.safety-card,.faq-item,
+  .detail-info { background:#151f31; border-color:#2b3950; color:#e5ebf5; }
+  .action-tile:hover { background:#1b2940; border-color:#667fc0; }
+  .action-icon,.feature-icon,.category-icon,.step-icon,.auth-symbol,.empty-icon,
+  .mini-icon { background:#202e48; color:#a9c7ff; }
+  .empty-state,.item-image-placeholder,.upload-zone,.privacy-note {
+    background:#111b2c; border-color:#35435b; color:#b5c2d7;
+  }
+  .item-image-wrap,.item-detail-image { background:#101929; }
+  .item-type-badge { background:#202c40; color:#e8edf7; }
+  .item-card-footer { border-color:#2b3549; }
+  .status-dot { background:#202f49; color:#a9c7ff; }
+  .status-dot.resolved { background:#153b31; color:#8fe0b8; }
+  .home-page .findit-hero { background:linear-gradient(110deg,#191d3c,#202344 55%,#252744); }
+  .home-page .hero-copy h1,.home-page .landing-section-heading h2,
+  .home-page .about-copy h2,.home-page .recent-heading h2,
+  .home-page .recent-card-info b,.home-page .category-copy b,
+  .home-page .step-card h3,.home-page .safety-card h3 { color:#f2f4ff; }
+  .home-page .hero-copy p,.home-page .recent-heading p,
+  .home-page .recent-card-info span,.home-page .category-copy small,
+  .home-page .step-card p,.home-page .about-copy>p,
+  .home-page .safety-card p,.home-page .faq-item p { color:#b4bfd3; }
+  .home-page .feature-ribbon,.home-page .recent-section,
+  .home-page .landing-section,.home-page .about-section,
+  .home-page .safety-section,.home-page .faq-section,
+  .home-page .trust-strip,.home-page .home-footer { background:#0d1321; }
+  .home-page .feature-ribbon-inner,.home-page .recent-card,
+  .home-page .reunite-card,.home-page .category-card,
+  .home-page .step-card,.home-page .safety-card,.home-page .faq-item {
+    background:#151f31; border-color:#2c3950;
+  }
+  .home-page .home-footer,.home-page .trust-strip { border-color:#2c3950; color:#aab6ca; }
+  .home-page .footer-links a,.home-page .footer-bottom,
+  .home-page .home-footer p { color:#aab6ca; }
+  .home-page .hero-pill { background:#34275e; color:#d5c8ff; }
+  .home-page .hero-art { filter:brightness(.82); }
+  .home-page .reunite-card h3,.home-page .reunite-card p { color:#f1f3fb; }
+  .home-page .faq-item summary svg { color:#c2b2ff; }
+  .admin-shell { background:#0d1321; color:#e8edf7; }
+  .admin-sidebar,.admin-topbar { background:#151f31; border-color:#2c3950; }
+  .admin-side-brand,.admin-side-profile b,.admin-side-help b,
+  .admin-mini-info b,.admin-person b,.admin-item-cell b { color:#edf2fb; }
+  .admin-sidebar nav button { color:#aab6ca; }
+  .admin-sidebar nav button:hover,.admin-sidebar nav button.active { background:#2b2450; color:#d4c6ff; }
+  .admin-side-help,.admin-table th,.admin-search,.admin-filters label { background:#111b2c; border-color:#2c3950; }
+  .admin-stat-card strong,.admin-health-row b,.admin-panel-heading h3 { color:#edf2fb; }
+  .admin-stat-label,.admin-stat-card small,.admin-health-row>div:first-child,
+  .admin-chart-col small,.admin-mini-info small,.admin-panel-heading p { color:#aab6ca; }
+  .admin-table td { color:#c0cad9; border-color:#2c3950; }
+  .admin-table th { color:#aab6ca; }
+  .admin-table tr { background:#151f31; }
+  .admin-admin-action-btn,.admin-icon-btn,.admin-refresh-btn,.admin-pagination button { background:#202c40; border-color:#3a4962; color:#d8dff0; }
+  .admin-table-wrap { color:#e8edf7; }
+  .mobile-menu-toggle { background:#211b3b; border-color:#44356d; color:#d6caff; }
+  .findit-navbar .nav-links { background:#151f31; border-color:#34415a; }
+  .findit-navbar .nav-links a { color:#e4eaf5; }
+  .mobile-menu-dashboard,.mobile-menu-login { background:#292044; color:#d8ccff; }
+  .mobile-menu-logout,.mobile-menu-signup { color:#fff; }
+}
+[data-theme="dark"] body { background:#0d1321; color:#e8edf7; }
+[data-theme="dark"] .navbar,[data-theme="dark"] .findit-navbar { background:#111a2bF2; border-color:#28334a; }
+[data-theme="dark"] .auth-page,[data-theme="dark"] .home-page { background:#0d1321; color:#edf1fb; }
+[data-theme="dark"] .auth-card,[data-theme="dark"] .report-form,[data-theme="dark"] .dashboard-panel,
+[data-theme="dark"] .stat-card,[data-theme="dark"] .item-card,[data-theme="dark"] .admin-panel {
+  background:#151f31; border-color:#2c3950; color:#e8edf7;
+}
+[data-theme="dark"] .auth-card h1,[data-theme="dark"] .dashboard-heading h1,
+[data-theme="dark"] .dashboard-panel h2,[data-theme="dark"] .stat-card strong,
+[data-theme="dark"] .item-card h3,[data-theme="dark"] .admin-panel-heading h3 { color:#f0f4fc; }
+[data-theme="dark"] .muted,[data-theme="dark"] .dashboard-heading p,
+[data-theme="dark"] .stat-label,[data-theme="dark"] .stat-card small { color:#aab6ca; }
+[data-theme="dark"] .form-stack input,[data-theme="dark"] .report-fields input,
+[data-theme="dark"] .report-fields select,[data-theme="dark"] .report-fields textarea {
+  color:#edf2fb; background:#101929; border-color:#35435b;
+}
