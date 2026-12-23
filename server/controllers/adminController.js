@@ -2,6 +2,23 @@ import mongoose from "mongoose";
 import User from "../models/User.js";
 import Item from "../models/Item.js";
 
+export async function getAdminSearch(req, res, next) {
+  try {
+    const q = String(req.query.q || "").trim().slice(0, 100);
+    if (!q) return res.json({ success: true, users: [], items: [] });
+    const safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const [users, items] = await Promise.all([
+      User.find({
+        $or: [{ name: { $regex: safe, $options: "i" } }, { email: { $regex: safe, $options: "i" } }]
+      }).select("name email role status").sort({ createdAt: -1 }).limit(6).lean(),
+      Item.find({
+        $or: ["title", "category", "location", "description"].map(field => ({ [field]: { $regex: safe, $options: "i" } }))
+      }).select("title type category location status imageUrl createdAt").populate("owner", "name").sort({ createdAt: -1 }).limit(8).lean()
+    ]);
+    res.json({ success: true, users, items });
+  } catch (error) { next(error); }
+}
+
 export async function getAdminOverview(req, res, next) {
   try {
     const [totalUsers, activeUsers, suspendedUsers, totalItems, lostItems, foundItems, openItems, resolvedItems, recentUsers, recentItems] = await Promise.all([
@@ -17,7 +34,26 @@ export async function getAdminOverview(req, res, next) {
       { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, count: { $sum: 1 } } },
       { $sort: { _id: 1 } }
     ]);
-    res.json({ success: true, stats: { totalUsers, activeUsers, suspendedUsers, totalItems, lostItems, foundItems, openItems, resolvedItems }, daily, recentUsers, recentItems });
+    const categories = await Item.aggregate([
+      { $group: { _id: "$category", count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: 8 }
+    ]);
+    const monthly = await Item.aggregate([
+      { $match: { createdAt: { $gte: new Date(new Date().setMonth(new Date().getMonth() - 5)) } } },
+      { $group: { _id: { $dateToString: { format: "%Y-%m", date: "$createdAt" } }, count: { $sum: 1 } } },
+      { $sort: { _id: 1 } }
+    ]);
+    const activity = [
+      ...recentUsers.map(user => ({ id: `user-${user._id}`, kind: "registration", title: `${user.name} joined FindIt`, timestamp: user.createdAt })),
+      ...recentItems.map(item => ({
+        id: `item-${item._id}`,
+        kind: item.status === "resolved" ? "resolved" : item.type,
+        title: item.status === "resolved" ? `${item.title} was marked resolved` : `${item.title} was reported ${item.type}`,
+        timestamp: item.status === "resolved" ? (item.updatedAt || item.createdAt) : item.createdAt
+      }))
+    ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 8);
+    res.json({ success: true, stats: { totalUsers, activeUsers, suspendedUsers, totalItems, lostItems, foundItems, openItems, resolvedItems }, daily, monthly, categories, activity, recentUsers, recentItems });
   } catch (error) { next(error); }
 }
 

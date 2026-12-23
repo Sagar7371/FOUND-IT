@@ -21,9 +21,8 @@ export default function Explore() {
   }
   useEffect(() => { loadItems(); }, [filters.type, filters.category, filters.sort]);
   function submitSearch(event) { event.preventDefault(); loadItems(); }
-  return <main className="dashboard-page section-wrap">
-    <div className="eyebrow">COMMUNITY LISTINGS</div><h1>Explore lost & found items</h1>
-    <p className="muted">Search community reports and help reunite people with their belongings.</p>
+  return <main className="browse-page dashboard-page section-wrap">
+    <div className="browse-heading"><div><span className="eyebrow">COMMUNITY LISTINGS</span><h1>Browse Lost & Found Items</h1><p>Search reports and help reunite people with their belongings.</p></div><span className="browse-live"><i/> Live reports</span></div>
     <form className="explore-toolbar" onSubmit={submitSearch}>
       <label className="search-field"><Search size={18}/><input value={filters.q} onChange={e=>setFilters({...filters,q:e.target.value})} placeholder="Search by item, keyword or description"/></label>
       <input className="filter-input" value={filters.location} onChange={e=>setFilters({...filters,location:e.target.value})} placeholder="Location"/>

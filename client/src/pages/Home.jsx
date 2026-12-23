@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../services/api";
 import { ArrowRight, Bell, CalendarDays, Camera, CheckCircle2, GraduationCap, HeartHandshake, KeyRound, MapPin, Package, Search, ShieldCheck, Sparkles, TrainFront, Users, Wallet, Glasses, Headphones, Backpack, ClipboardList, MessageCircle, BadgeCheck, MapPinned, LockKeyhole, Building2, Smartphone, FileSearch, ChevronRight } from "lucide-react";
 
 const reports = [
@@ -36,20 +38,69 @@ const faqs = [
 ];
 
 export default function Home() {
+ const [recentItems, setRecentItems] = useState([]);
+ useEffect(() => {
+  let active = true;
+  api.get("/items", { params: { limit: 6, sort: "newest" } })
+   .then(({data}) => { if (active) setRecentItems(data.items?.slice(0, 6) || []); })
+   .catch(() => { if (active) setRecentItems([]); });
+  return () => { active = false; };
+ }, []);
+ const API_ORIGIN = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/api\/?$/, "");
+ const visibleReports = recentItems.length ? recentItems : reports;
+
  return <main className="home-page" id="top">
-  <section className="findit-hero"><div className="hero-inner"><div className="hero-copy">
-   <div className="hero-pill"><Sparkles size={14} fill="currentColor"/> Smart Lost & Found Platform</div>
-   <h1>Lost Something?<br/>Let’s <span>Find It</span> Together.</h1>
-   <p>Report lost items, discover found belongings,<br className="desktop-break"/> and reconnect with what matters.</p>
-   <div className="hero-actions"><Link className="findit-btn findit-btn-primary" to="/dashboard/create-report"><span className="send-glyph">➤</span> Report Lost Item <ArrowRight size={16}/></Link><Link className="findit-btn findit-btn-outline" to="/dashboard/create-report?type=found"><Package size={17}/> Report Found Item</Link></div>
-  </div><div className="hero-art" aria-label="Illustration of a magnifying glass searching for belongings">
-   <div className="hero-scene-blur"/><div className="hero-item item-wallet"><Wallet size={29}/></div><div className="hero-item item-phone"><Package size={28}/></div><div className="hero-item item-key"><KeyRound size={29}/></div><div className="hero-item item-earbuds"><Headphones size={29}/></div><div className="magnifier"><div className="magnifier-glass"><Package size={66} strokeWidth={1.5}/></div><div className="magnifier-handle"/></div><div className="hero-hand-note">Because<br/>Every Item<br/>Matters...</div>
-  </div></div><div className="hero-corner hero-corner-left"/><div className="hero-corner hero-corner-right"/></section>
+  <section className="findit-hero">
+    <div className="saaS-glow glow-one"/><div className="saaS-glow glow-two"/>
+    <div className="hero-inner">
+      <div className="hero-copy">
+        <div className="hero-pill"><Sparkles size={14} fill="currentColor"/> Smart Lost & Found Platform</div>
+        <h1>Lost Something?<br/>Let’s <span>Find It</span> Together.</h1>
+        <p>Report lost items, discover found belongings, and reconnect with what matters.</p>
+        <div className="hero-actions">
+          <Link className="findit-btn findit-btn-primary" to="/dashboard/create-report"><span className="send-glyph">➤</span> Report Lost Item <ArrowRight size={16}/></Link>
+          <Link className="findit-btn findit-btn-outline" to="/dashboard/create-report?type=found"><Package size={17}/> Report Found Item</Link>
+        </div>
+      </div>
 
-  <section className="feature-ribbon" aria-label="FindIt features"><div className="feature-ribbon-inner">{features.map(({icon:Icon,title,text})=><div className="ribbon-feature" key={title}><span className="ribbon-icon"><Icon size={20}/></span><span><b>{title}</b><small>{text}</small></span></div>)}</div></section>
+      <div className="findit-dashboard" aria-label="FindIt platform dashboard preview">
+        <aside className="dashboard-sidebar">
+          <div className="dashboard-logo"><Search size={16}/></div>
+          <span className="dash-side-active"><Package size={16}/></span>
+          <span><MapPin size={16}/></span>
+          <span><Users size={16}/></span>
+        </aside>
+        <div className="dashboard-main">
+          <div className="dashboard-topbar"><div><b>FindIt Dashboard</b><small>Community recovery overview</small></div><div className="dashboard-period">December 2026</div></div>
+          <div className="dashboard-stats">
+            <article><span>Total Reports</span><b>1,248</b><small>+18.2% this month</small></article>
+            <article><span>Recovered Items</span><b>862</b><small>69.1% success rate</small></article>
+            <article><span>Active Users</span><b>4,612</b><small>+326 this week</small></article>
+          </div>
+          <div className="dashboard-grid">
+            <article className="matching-panel">
+              <div className="panel-heading"><div><b>Matching Activity</b><small>Recent lost & found matches</small></div><span>Live</span></div>
+              <div className="match-list">
+                <div><span className="match-icon"><Wallet size={18}/></span><p><b>Brown Leather Wallet</b><small>College Campus · Found 12m ago</small></p><em>94%</em></div>
+                <div><span className="match-icon"><Headphones size={18}/></span><p><b>Wireless Headphones</b><small>Railway Station · Lost 28m ago</small></p><em>87%</em></div>
+                <div><span className="match-icon"><KeyRound size={18}/></span><p><b>Apartment Keys</b><small>Bus Stand · Found 1h ago</small></p><em>81%</em></div>
+              </div>
+            </article>
+            <article className="activity-panel">
+              <div className="panel-heading"><div><b>Recovery Trend</b><small>Last 6 months</small></div></div>
+              <div className="chart-bars"><i style={{height:"34%"}}/><i style={{height:"48%"}}/><i style={{height:"42%"}}/><i style={{height:"68%"}}/><i style={{height:"78%"}}/><i style={{height:"92%"}}/></div>
+              <div className="chart-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section className="recent-section"><div className="recent-heading"><div><h2>Recent Reports</h2><p>Explore examples of the belongings people can report on FindIt.</p></div><Link to="/explore" className="view-all-link">Browse All Items <ArrowRight size={16}/></Link></div>
-   <div className="recent-layout"><div className="recent-cards">{reports.map(({title,place,date,type,image,icon:Icon})=><Link to="/explore" className="recent-card" key={title}><div className="recent-image"><img src={image} alt={title}/><span className={type.toLowerCase()+"-tag"}>{type}</span></div><div className="recent-card-info"><b><Icon size={13}/>{title}</b><span><MapPin size={12}/>{place}</span><span><CalendarDays size={12}/>{date}</span></div></Link>)}</div>
+  <section className="feature-ribbon" id="features" aria-label="FindIt features"><div className="feature-ribbon-inner">{features.map(({icon:Icon,title,text})=><div className="ribbon-feature" key={title}><span className="ribbon-icon"><Icon size={20}/></span><span><b>{title}</b><small>{text}</small></span></div>)}</div></section>
+
+  <section className="recent-section"><div className="recent-heading"><div><h2>Recently Reported Items</h2><p>Recent lost and found reports from the FindIt community.</p></div><Link to="/browse" className="view-all-link">Explore All Items <ArrowRight size={16}/></Link></div>
+   <div className="recent-layout"><div className="recent-cards">{visibleReports.map((report)=>recentItems.length ? <Link to={`/items/${report._id}`} className="recent-card" key={report._id}><div className="recent-image">{report.imageUrl ? <img src={`${API_ORIGIN}${report.imageUrl}`} alt={report.title}/> : <div className="recent-image-placeholder"><Package size={30}/></div>}<span className={`${report.type}-tag`}>{report.type}</span></div><div className="recent-card-info"><b><Package size={13}/>{report.title}</b><span><MapPin size={12}/>{report.location}</span><span><CalendarDays size={12}/>{new Date(report.eventDate).toLocaleDateString()}</span></div></Link> : (()=>{const {title,place,date,type,image,icon:Icon}=report; return <Link to="/browse" className="recent-card" key={title}><div className="recent-image"><img src={image} alt={title}/><span className={`${type.toLowerCase()}-tag`}>{type}</span></div><div className="recent-card-info"><b><Icon size={13}/>{title}</b><span><MapPin size={12}/>{place}</span><span><CalendarDays size={12}/>{date}</span></div></Link>;})())}</div>
    <div className="reunite-card"><div className="reunite-pin"><MapPin size={36}/></div><div><h3>Together,<br/>Let’s Reunite!</h3><p>A smarter way to recover<br/>your lost belongings.</p><Link to="/register">Join FindIt Today <ArrowRight size={14}/></Link></div></div></div>
   </section>
 

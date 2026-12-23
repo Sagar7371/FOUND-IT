@@ -15,6 +15,7 @@ export default function ItemCard({ item, actions }) {
       <Link to={`/items/${item._id}`}><h3>{item.title}</h3></Link>
       <p className="item-description">{item.description}</p>
       <div className="item-card-footer"><span><MapPin size={14}/>{item.location}</span><span><CalendarDays size={14}/>{new Date(item.eventDate).toLocaleDateString()}</span></div>
+      <Link className="item-card-details" to={`/items/${item._id}`}>View Details</Link>
       {actions}
     </div>
   </article>;
