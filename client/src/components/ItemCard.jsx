@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { MapPin, CalendarDays, Image as ImageIcon, LockKeyhole } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
-const API_ORIGIN = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\\/api\\/?$/, "");
+const API_ORIGIN = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/api\/?$/, "");
 
 export default function ItemCard({ item, actions }) {
   const { user } = useAuth();
