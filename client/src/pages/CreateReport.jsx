@@ -19,8 +19,8 @@ export default function CreateReport() {
   function chooseImage(event) {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setError("Choose a JPG, PNG, or WEBP image."); return; }
-    if (file.size > 5 * 1024 * 1024) { setError("Image must be 5 MB or smaller."); return; }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { event.target.value = ""; setError("Choose a JPG, PNG, or WEBP image. HEIC photos are not supported yet."); return; }
+    if (file.size > 5 * 1024 * 1024) { event.target.value = ""; setError("Image must be 5 MB or smaller."); return; }
     setImage(file); setPreview(URL.createObjectURL(file)); setError("");
   }
   async function submit(event) {
@@ -30,7 +30,7 @@ export default function CreateReport() {
       body.append("type", type);
       Object.entries(form).forEach(([key,value])=>body.append(key,value));
       if (image) body.append("image", image);
-      await api.post("/items", body, { headers: { "Content-Type": "multipart/form-data" } });
+      await api.post("/items", body);
       navigate("/dashboard", { state: { notice: "Your report has been published." } });
     } catch (err) { setError(err.response?.data?.message || "Could not publish your report. Please try again."); }
     finally { setSaving(false); }
