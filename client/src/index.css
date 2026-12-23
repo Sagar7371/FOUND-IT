@@ -373,3 +373,45 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 [data-theme="dark"] .report-fields select,[data-theme="dark"] .report-fields textarea {
   color:#edf2fb; background:#101929; border-color:#35435b;
 }
+
+
+/* Sign-in prompt shown when a visitor tries to create a lost/found report */
+.auth-prompt-backdrop {
+  position:fixed; inset:0; z-index:3000; display:grid; place-items:center;
+  padding:20px; background:rgba(13,19,33,.58); backdrop-filter:blur(5px);
+}
+.auth-prompt-modal {
+  position:relative; width:min(100%,440px); padding:34px 30px 26px;
+  border:1px solid #e7eaf2; border-radius:22px; background:#fff; color:#172033;
+  box-shadow:0 24px 80px rgba(8,15,35,.25); text-align:center;
+}
+.auth-prompt-close {
+  position:absolute; top:12px; right:14px; width:34px; height:34px;
+  border:0; border-radius:10px; background:#f2f4f8; color:#536078;
+  font-size:24px; line-height:1; cursor:pointer;
+}
+.auth-prompt-icon {
+  display:grid; place-items:center; width:58px; height:58px; margin:0 auto 17px;
+  border-radius:18px; background:#eee9ff; color:#5b35d5;
+}
+.auth-prompt-modal h2 { margin:0 0 10px; color:#182238; font-size:23px; line-height:1.25; }
+.auth-prompt-modal p { margin:0 auto 23px; max-width:340px; color:#68758a; font-size:14px; line-height:1.65; }
+.auth-prompt-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.auth-prompt-login,.auth-prompt-register {
+  display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 14px;
+  border:1px solid #d9d4ef; border-radius:12px; color:#5432c6; font-size:14px; font-weight:800;
+  text-decoration:none; transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.auth-prompt-register { border-color:#5632d0; background:linear-gradient(110deg,#6841e5,#4e2ac2); color:#fff; box-shadow:0 6px 16px #5731d52e; }
+.auth-prompt-login:hover,.auth-prompt-register:hover { transform:translateY(-2px); box-shadow:0 9px 20px #5731d52e; }
+.auth-prompt-dismiss { margin-top:15px; padding:7px 12px; border:0; background:transparent; color:#778196; font-size:13px; font-weight:650; cursor:pointer; }
+@media(max-width:480px) {
+  .auth-prompt-modal { padding:30px 20px 22px; border-radius:19px; }
+  .auth-prompt-modal h2 { font-size:20px; }
+  .auth-prompt-actions { grid-template-columns:1fr; }
+}
+[data-theme="dark"] .auth-prompt-modal { background:#151f31; border-color:#34415a; color:#edf2fb; }
+[data-theme="dark"] .auth-prompt-modal h2 { color:#f3f5fb; }
+[data-theme="dark"] .auth-prompt-modal p { color:#b1bdd0; }
+[data-theme="dark"] .auth-prompt-close { background:#26334a; color:#e2e8f4; }
+[data-theme="dark"] .auth-prompt-icon { background:#30265a; color:#d3c5ff; }
