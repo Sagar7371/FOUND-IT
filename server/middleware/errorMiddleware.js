@@ -20,6 +20,6 @@ export function errorHandler(error, req, res, next) {
     status = 400;
   }
 
-  if (process.env.NODE_ENV !== "production") console.error(error);
+  console.error(`[API ERROR] ${req.method} ${req.originalUrl} | ${error.name}: ${error.message}`);
   res.status(status).json({ success: false, message });
 }
