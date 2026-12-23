@@ -167,3 +167,20 @@
 .admin-empty,.admin-loading{padding:35px 15px;display:flex;align-items:center;justify-content:center;gap:10px;flex-direction:column;color:#a29bad;font-size:11px}.admin-empty b{font-weight:600}.admin-alert{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:9px;margin-bottom:13px;font-size:10px}.admin-alert button{margin-left:auto;border:0;background:transparent;color:inherit;display:grid;place-items:center}.admin-alert.error{background:#fff0ef;color:#b64c47}.admin-alert.success{background:#eaf8f0;color:#258a5c}.admin-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:25px 2px 18px;color:#aaa5b4;font-size:9px}.admin-footer span:nth-child(2){display:flex;align-items:center;gap:5px}
 @media(max-width:1050px){.admin-shell{grid-template-columns:210px minmax(0,1fr)}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-overview-grid{grid-template-columns:1fr}.admin-sidebar{padding-inline:12px}}
 @media(max-width:700px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:static;height:auto;padding:10px 13px;border-right:0;border-bottom:1px solid #e9eaf2}.admin-side-brand{padding:0 3px 10px}.admin-side-brand>small,.admin-side-label,.admin-side-bottom{display:none}.admin-sidebar nav{display:flex;overflow-x:auto}.admin-sidebar nav button{width:auto;white-space:nowrap;padding:9px 11px;font-size:10px}.admin-sidebar nav button i{display:none}.admin-topbar{height:70px;padding:0 15px}.admin-topbar h1{font-size:16px}.admin-live,.admin-top-user b{display:none}.admin-content{padding:18px 13px 0}.admin-welcome{align-items:flex-start;flex-direction:column}.admin-welcome h2{font-size:21px}.admin-stat-grid{gap:9px}.admin-stat-card{padding:12px;grid-template-columns:32px 1fr;column-gap:8px}.admin-stat-icon{width:32px;height:32px}.admin-stat-icon svg{width:17px}.admin-stat-card strong{font-size:21px}.admin-stat-label{font-size:9px}.admin-stat-card small{font-size:8px}.admin-list-toolbar{flex-direction:column}.admin-search{max-width:none}.admin-filters label{flex:1}.admin-filters select{max-width:none;width:100%}.admin-table-panel{padding-top:14px}.admin-footer{flex-wrap:wrap}.admin-footer span:last-child{display:none}}
+
+
+/* Keep in-page section headings clear of the fixed navigation bar. */
+html {
+  scroll-padding-top: 84px;
+}
+.home-page [id],
+.home-page section[id],
+.home-page footer[id] {
+  scroll-margin-top: 84px;
+}
+@media (max-width: 620px) {
+  html { scroll-padding-top: 70px; }
+  .home-page [id],
+  .home-page section[id],
+  .home-page footer[id] { scroll-margin-top: 70px; }
+}
