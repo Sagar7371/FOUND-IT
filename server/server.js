@@ -20,8 +20,25 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 if (!mongoUri) throw new Error("Set MONGO_URI or MONGODB_URI in server/.env.");
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+const allowedOrigins = new Set([
+  process.env.CLIENT_URL,
+  "https://found-it-gamma.vercel.app",
+  "http://localhost:5173"
+].filter(Boolean));
+
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api/auth")) {
+    console.log(`[AUTH REQUEST] ${req.method} ${req.path} | Origin: ${req.headers.origin || "none"}`);
+  }
+  next();
+});
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173",
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    console.warn(`[CORS BLOCKED] Origin not allowed: ${origin}`);
+    return callback(new Error("Origin not allowed by CORS"));
+  },
   credentials: true
 }));
 app.use(express.json({ limit: "20kb" }));
