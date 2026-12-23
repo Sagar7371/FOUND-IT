@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import { ArrowRight, Bell, CalendarDays, Camera, CheckCircle2, GraduationCap, HeartHandshake, KeyRound, MapPin, Package, Search, ShieldCheck, Sparkles, TrainFront, Users, Wallet, Glasses, Headphones, Backpack, ClipboardList, MessageCircle, BadgeCheck, MapPinned, LockKeyhole, Building2, Smartphone, FileSearch, ChevronRight } from "lucide-react";
 
 const reports = [
@@ -36,12 +38,18 @@ const faqs = [
 ];
 
 export default function Home() {
+ const { user } = useAuth();
+ const [showAuthPrompt, setShowAuthPrompt] = useState(false);
+ function requireAccount(event) {
+  if (!user) { event.preventDefault(); setShowAuthPrompt(true); }
+ }
  return <main className="home-page" id="top">
+  {showAuthPrompt && <div className="auth-prompt-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowAuthPrompt(false); }}><section className="auth-prompt-modal" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title"><button type="button" className="auth-prompt-close" aria-label="Close" onClick={() => setShowAuthPrompt(false)}>×</button><span className="auth-prompt-icon"><LockKeyhole size={27}/></span><h2 id="auth-prompt-title">Join FindIt to create a report</h2><p>Create a free account or log in to report a lost or found item and manage your submissions.</p><div className="auth-prompt-actions"><Link to="/login" state={{ from: "/dashboard/create-report" }} className="auth-prompt-login" onClick={() => setShowAuthPrompt(false)}>Log in</Link><Link to="/register" state={{ from: "/dashboard/create-report" }} className="auth-prompt-register" onClick={() => setShowAuthPrompt(false)}>Create account</Link></div><button type="button" className="auth-prompt-dismiss" onClick={() => setShowAuthPrompt(false)}>Maybe later</button></section></div> }
   <section className="findit-hero"><div className="hero-inner"><div className="hero-copy">
    <div className="hero-pill"><Sparkles size={14} fill="currentColor"/> Smart Lost & Found Platform</div>
    <h1>Lost Something?<br/>Let’s <span>Find It</span> Together.</h1>
    <p>Report lost items, discover found belongings,<br className="desktop-break"/> and reconnect with what matters.</p>
-   <div className="hero-actions"><Link className="findit-btn findit-btn-primary" to="/dashboard/create-report"><span className="send-glyph">➤</span> Report Lost Item <ArrowRight size={16}/></Link><Link className="findit-btn findit-btn-outline" to="/dashboard/create-report?type=found"><Package size={17}/> Report Found Item</Link></div>
+   <div className="hero-actions"><Link className="findit-btn findit-btn-primary" to="/dashboard/create-report" onClick={requireAccount}><span className="send-glyph">➤</span> Report Lost Item <ArrowRight size={16}/></Link><Link className="findit-btn findit-btn-outline" to="/dashboard/create-report?type=found" onClick={requireAccount}><Package size={17}/> Report Found Item</Link></div>
   </div><div className="hero-art" aria-label="Illustration of a magnifying glass searching for belongings">
    <div className="hero-scene-blur"/><div className="hero-item item-wallet"><Wallet size={29}/></div><div className="hero-item item-phone"><Package size={28}/></div><div className="hero-item item-key"><KeyRound size={29}/></div><div className="hero-item item-earbuds"><Headphones size={29}/></div><div className="magnifier"><div className="magnifier-glass"><Package size={66} strokeWidth={1.5}/></div><div className="magnifier-handle"/></div><div className="hero-hand-note">Because<br/>Every Item<br/>Matters...</div>
   </div></div><div className="hero-corner hero-corner-left"/><div className="hero-corner hero-corner-right"/></section>
@@ -75,6 +83,6 @@ export default function Home() {
   <section className="final-cta"><div className="final-cta-copy"><span className="landing-kicker">LET’S BRING BELONGINGS BACK</span><h2>Someone may have found<br/>what you’re looking for.</h2><p>Join the FindIt community. Post a report, browse items and help make a reunion happen.</p></div><div className="final-cta-actions"><Link to="/register" className="final-cta-primary">Create free account <ArrowRight size={17}/></Link><Link to="/explore" className="final-cta-secondary">Browse reports</Link></div></section>
 
   <section className="trust-strip"><div className="trust-brand"><GraduationCap size={24}/><b>Students</b></div><div className="trust-brand"><TrainFront size={24}/><b>Travelers</b></div><span className="trust-divider"/><p>Built for campuses, workplaces and local communities</p><span className="trust-divider"/><div className="trust-brand"><Building2 size={24}/><b>Universities</b></div><div className="trust-brand"><ShieldCheck size={24}/><b>Public Places</b></div></section>
-  <footer className="home-footer" id="footer"><div className="footer-main"><Link to="/" className="home-brand"><span className="home-brand-mark"><Search size={22}/></span>FindIt</Link><p>A community-powered way to report, discover and reunite lost belongings.</p></div><div className="footer-links"><b>Explore</b><Link to="/explore">Browse reports</Link><Link to="/dashboard/create-report">Report an item</Link><a href="#categories">Categories</a></div><div className="footer-links"><b>FindIt</b><a href="#about">About us</a><a href="#how-it-works">How it works</a><a href="#safety">Safety tips</a><a href="#faq">FAQs</a></div><div className="footer-bottom"><span>© 2026 FindIt. All rights reserved.</span><span>Made to help belongings find their way home.</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>Back to top ↑</a></div></footer>
+  <footer className="home-footer" id="footer"><div className="footer-main"><Link to="/" className="home-brand"><span className="home-brand-mark"><Search size={22}/></span>FindIt</Link><p>A community-powered way to report, discover and reunite lost belongings.</p></div><div className="footer-links"><b>Explore</b><Link to="/explore">Browse reports</Link><Link to="/dashboard/create-report" onClick={requireAccount}>Report an item</Link><a href="#categories">Categories</a></div><div className="footer-links"><b>FindIt</b><a href="#about">About us</a><a href="#how-it-works">How it works</a><a href="#safety">Safety tips</a><a href="#faq">FAQs</a></div><div className="footer-bottom"><span>© 2026 FindIt. All rights reserved.</span><span>Made to help belongings find their way home.</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>Back to top ↑</a></div></footer>
  </main>;
 }
