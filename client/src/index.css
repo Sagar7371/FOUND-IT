@@ -184,3 +184,14 @@ html {
   .home-page section[id],
   .home-page footer[id] { scroll-margin-top: 70px; }
 }
+
+
+/* Dashboard spacing: the shared FindIt navbar is fixed and overlays page flow. */
+.dashboard-page {
+  padding-top: 112px;
+}
+@media (max-width: 760px) {
+  .dashboard-page {
+    padding-top: 92px;
+  }
+}
