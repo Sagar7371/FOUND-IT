@@ -2,6 +2,11 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import SplashScreen from "./components/SplashScreen";
+import { FeatureProvider } from "./context/FeatureContext";
+import FindItAssistant from "./components/FindItAssistant";
+import SavedItems from "./pages/SavedItems";
+import Inbox from "./pages/Inbox";
+import Conversation from "./pages/Conversation";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -17,6 +22,7 @@ function AppLayout() {
   return (
     <>
       <SplashScreen />
+      <FindItAssistant />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -27,6 +33,9 @@ function AppLayout() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/saved" element={<SavedItems />} />
+          <Route path="/inbox" element={<Inbox />} />
+          <Route path="/messages/:id" element={<Conversation />} />
           <Route path="/dashboard/create-report" element={<CreateReport />} />
         </Route>
 
