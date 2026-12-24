@@ -53,8 +53,9 @@ export async function startConversation(req,res,next){
   if(!item||item.status!=="open")return res.status(404).json({success:false,message:"This report is no longer open."});
   if(String(item.owner)===String(req.user._id))return res.status(400).json({success:false,message:"You cannot message yourself about your own report."});
   const participants=[item.owner,req.user._id].sort((a,b)=>String(a).localeCompare(String(b)));
-  let conversation=await Conversation.findOne({item:item._id,participants:{$all:participants,$size:2}});
-  if(!conversation)try{conversation=await Conversation.create({item:item._id,participants});}catch(e){if(e.code===11000)conversation=await Conversation.findOne({item:item._id,participants:{$all:participants,$size:2}});else throw e;}
+  const conversationKey=String(item._id)+":"+participants.map(String).join(":");
+  let conversation=await Conversation.findOne({conversationKey});
+  if(!conversation)try{conversation=await Conversation.create({item:item._id,participants,conversationKey});}catch(e){if(e.code===11000)conversation=await Conversation.findOne({conversationKey});else throw e;}
   res.status(200).json({success:true,conversationId:conversation._id});
  }catch(e){next(e);}
 }
