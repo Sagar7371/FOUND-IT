@@ -1,88 +1,220 @@
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowRight, ArrowUpRight, Backpack, BadgeCheck, BookOpen, BriefcaseBusiness,
+  Camera, CheckCircle2, ChevronRight, FileText, HeartHandshake, KeyRound,
+  Laptop, LockKeyhole, MapPin, Package, Search, ShieldCheck, Sparkles,
+  Watch, Wallet, Boxes, Users, RotateCcw
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { ArrowRight, Bell, CalendarDays, Camera, CheckCircle2, GraduationCap, HeartHandshake, KeyRound, MapPin, Package, Search, ShieldCheck, Sparkles, TrainFront, Users, Wallet, Glasses, Headphones, Backpack, ClipboardList, MessageCircle, BadgeCheck, MapPinned, LockKeyhole, Building2, Smartphone, FileSearch, ChevronRight } from "lucide-react";
+import api from "../services/api";
+import ItemCard from "../components/ItemCard";
+import LocationAutocomplete from "../components/LocationAutocomplete";
 
-const reports = [
-  { title:"Wallet",place:"College Campus",date:"Dec 6, 2026",type:"Found",image:"https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=700&q=85",icon:Wallet },
-  { title:"AirPods",place:"Railway Station",date:"Dec 5, 2026",type:"Lost",image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=85",icon:Headphones },
-  { title:"Backpack",place:"Bus Stand",date:"Dec 4, 2026",type:"Found",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85",icon:Backpack },
-  { title:"Spectacles",place:"College Campus",date:"Dec 3, 2026",type:"Lost",image:"https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&q=85",icon:Glasses }
+const categoryCards = [
+  { name: "Electronics", icon: Laptop, description: "Phones, laptops and gadgets" },
+  { name: "Bags & Wallets", icon: Wallet, description: "Bags, purses and wallets" },
+  { name: "Keys", icon: KeyRound, description: "Keys and keychains" },
+  { name: "Documents", icon: FileText, description: "Cards, IDs and papers" },
+  { name: "Accessories", icon: Watch, description: "Watches and personal items" },
+  { name: "Clothing", icon: Backpack, description: "Clothes and everyday wear" },
+  { name: "Books & Stationery", icon: BookOpen, description: "Books and study essentials" },
+  { name: "Other", icon: Boxes, description: "Other important belongings" }
 ];
-const features = [
-  {icon:Camera,title:"Report with Photos",text:"Add clear photos of lost or found items"},
-  {icon:Search,title:"Smart Matching",text:"Discover similar item reports"},
-  {icon:MapPin,title:"Location-Based Search",text:"Discover items near you"},
-  {icon:ShieldCheck,title:"Secure & Verified",text:"A safer, guided claim process"},
-  {icon:Bell,title:"Stay Updated",text:"Keep track of report activity"},
-  {icon:Users,title:"Community Support",text:"Help your community reconnect"}
-];
-const categories = [
-  {icon:Smartphone,title:"Phones & Electronics",desc:"Phones, laptops, chargers and gadgets"},
-  {icon:Wallet,title:"Wallets & Cards",desc:"Wallets, ID cards and documents"},
-  {icon:KeyRound,title:"Keys & Accessories",desc:"Keys, watches, jewellery and more"},
-  {icon:Backpack,title:"Bags & Luggage",desc:"Backpacks, handbags and suitcases"},
-  {icon:Glasses,title:"Personal Items",desc:"Glasses, clothing and daily essentials"},
-  {icon:Package,title:"Other Belongings",desc:"Anything important that needs a way home"}
-];
+
 const steps = [
-  {number:"01",icon:ClipboardList,title:"Create a report",desc:"Choose Lost or Found, add the item name, category, location, date and a clear description."},
-  {number:"02",icon:FileSearch,title:"Browse possible matches",desc:"Search reports and compare item details, photos and locations to spot a possible match."},
-  {number:"03",icon:HeartHandshake,title:"Connect & reunite",desc:"Use the report information to coordinate a safe return with the rightful owner."}
+  { icon: Camera, number: "01", title: "Report an item", text: "Share the item name, category, date, location and a photo when you have one." },
+  { icon: Search, number: "02", title: "Discover reports", text: "Browse community reports and narrow results by keyword, category, date or location." },
+  { icon: HeartHandshake, number: "03", title: "Reconnect safely", text: "Compare identifying details and verify ownership before arranging a handover." }
 ];
-const faqs = [
-  {q:"Is FindIt free to use?",a:"FindIt is designed as a community lost-and-found platform. You can create an account, browse reports and submit lost or found item reports without a paid AI service."},
-  {q:"What details should I add to a report?",a:"Add a clear item title, category, approximate location, date, description and a photo if available. Avoid publishing sensitive personal information such as full ID numbers or private contact details."},
-  {q:"How do I claim an item?",a:"Find a potentially matching found-item report and review its details. Be prepared to describe distinguishing features that are not publicly visible so ownership can be checked."},
-  {q:"Does FindIt guarantee that an item will be recovered?",a:"No platform can guarantee recovery. FindIt helps people publish, discover and compare reports; the actual return depends on the information available and cooperation between users."}
+
+const benefits = [
+  { icon: MapPin, title: "Location-based discovery", text: "Search reports by place and radius when location coordinates are available." },
+  { icon: Camera, title: "Photo-supported reports", text: "Add an item photo to make a report easier for the community to recognise." },
+  { icon: Search, title: "Flexible report search", text: "Filter by report type, category, date and keywords." },
+  { icon: LockKeyhole, title: "Account-based reporting", text: "Sign in to create and manage your own lost and found reports." },
+  { icon: BadgeCheck, title: "Clear report status", text: "See whether a report is open or marked as resolved." },
+  { icon: Users, title: "Community-powered", text: "Bring local communities, campuses and public places together." }
 ];
+
+const emptyStats = { totalReports: 0, lostItems: 0, foundItems: 0, successfullyReunited: 0 };
 
 export default function Home() {
- const { user } = useAuth();
- const [showAuthPrompt, setShowAuthPrompt] = useState(false);
- function requireAccount(event) {
-  if (!user) { event.preventDefault(); setShowAuthPrompt(true); }
- }
- return <main className="home-page" id="top">
-  {showAuthPrompt && <div className="auth-prompt-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowAuthPrompt(false); }}><section className="auth-prompt-modal" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title"><button type="button" className="auth-prompt-close" aria-label="Close" onClick={() => setShowAuthPrompt(false)}>×</button><span className="auth-prompt-icon"><LockKeyhole size={27}/></span><h2 id="auth-prompt-title">Join FindIt to create a report</h2><p>Create a free account or log in to report a lost or found item and manage your submissions.</p><div className="auth-prompt-actions"><Link to="/login" state={{ from: "/dashboard/create-report" }} className="auth-prompt-login" onClick={() => setShowAuthPrompt(false)}>Log in</Link><Link to="/register" state={{ from: "/dashboard/create-report" }} className="auth-prompt-register" onClick={() => setShowAuthPrompt(false)}>Create account</Link></div><button type="button" className="auth-prompt-dismiss" onClick={() => setShowAuthPrompt(false)}>Maybe later</button></section></div> }
-  <section className="findit-hero"><div className="hero-inner"><div className="hero-copy">
-   <div className="hero-pill"><Sparkles size={14} fill="currentColor"/> Smart Lost & Found Platform</div>
-   <h1>Lost Something?<br/>Let’s <span>Find It</span> Together.</h1>
-   <p>Report lost items, discover found belongings,<br className="desktop-break"/> and reconnect with what matters.</p>
-   <div className="hero-actions"><Link className="findit-btn findit-btn-primary" to="/dashboard/create-report" onClick={requireAccount}><span className="send-glyph">➤</span> Report Lost Item <ArrowRight size={16}/></Link><Link className="findit-btn findit-btn-outline" to="/dashboard/create-report?type=found" onClick={requireAccount}><Package size={17}/> Report Found Item</Link></div>
-  </div><div className="hero-art" aria-label="Illustration of a magnifying glass searching for belongings">
-   <div className="hero-scene-blur"/><div className="hero-item item-wallet"><Wallet size={29}/></div><div className="hero-item item-phone"><Package size={28}/></div><div className="hero-item item-key"><KeyRound size={29}/></div><div className="hero-item item-earbuds"><Headphones size={29}/></div><div className="magnifier"><div className="magnifier-glass"><Package size={66} strokeWidth={1.5}/></div><div className="magnifier-handle"/></div><div className="hero-hand-note">Because<br/>Every Item<br/>Matters...</div>
-  </div></div><div className="hero-corner hero-corner-left"/><div className="hero-corner hero-corner-right"/></section>
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [showAuthPrompt, setShowAuthPrompt] = useState(false);
+  const [overview, setOverview] = useState({ stats: emptyStats, categories: [], recentItems: [] });
+  const [overviewLoading, setOverviewLoading] = useState(true);
+  const [overviewError, setOverviewError] = useState("");
+  const [recentTab, setRecentTab] = useState("all");
+  const [location, setLocation] = useState("");
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [radius, setRadius] = useState("10");
 
-  <section className="feature-ribbon" aria-label="FindIt features"><div className="feature-ribbon-inner">{features.map(({icon:Icon,title,text})=><div className="ribbon-feature" key={title}><span className="ribbon-icon"><Icon size={20}/></span><span><b>{title}</b><small>{text}</small></span></div>)}</div></section>
+  useEffect(() => {
+    let active = true;
+    api.get("/items/overview")
+      .then(({ data }) => {
+        if (active) setOverview({
+          stats: { ...emptyStats, ...(data.stats || {}) },
+          categories: Array.isArray(data.categories) ? data.categories : [],
+          recentItems: Array.isArray(data.recentItems) ? data.recentItems : []
+        });
+      })
+      .catch(error => {
+        if (active) setOverviewError(error.response?.data?.message || "Community data could not be loaded right now.");
+      })
+      .finally(() => { if (active) setOverviewLoading(false); });
+    return () => { active = false; };
+  }, []);
 
-  <section className="recent-section"><div className="recent-heading"><div><h2>Recent Reports</h2><p>Explore examples of the belongings people can report on FindIt.</p></div><Link to="/explore" className="view-all-link">Browse All Items <ArrowRight size={16}/></Link></div>
-   <div className="recent-layout"><div className="recent-cards">{reports.map(({title,place,date,type,image,icon:Icon})=><Link to="/explore" className="recent-card" key={title}><div className="recent-image"><img src={image} alt={title}/><span className={type.toLowerCase()+"-tag"}>{type}</span></div><div className="recent-card-info"><b><Icon size={13}/>{title}</b><span><MapPin size={12}/>{place}</span><span><CalendarDays size={12}/>{date}</span></div></Link>)}</div>
-   <div className="reunite-card"><div className="reunite-pin"><MapPin size={36}/></div><div><h3>Together,<br/>Let’s Reunite!</h3><p>A smarter way to recover<br/>your lost belongings.</p><Link to="/register">Join FindIt Today <ArrowRight size={14}/></Link></div></div></div>
-  </section>
+  const recentItems = useMemo(() => recentTab === "all"
+    ? overview.recentItems
+    : overview.recentItems.filter(item => item.type === recentTab), [overview.recentItems, recentTab]);
 
-  <section className="landing-section category-section" id="categories"><div className="landing-section-heading"><span className="landing-kicker">BROWSE BY CATEGORY</span><h2>Whatever you’ve lost, <span>start here.</span></h2><p>Explore common item categories and find reports that may match what you’re looking for.</p></div>
-   <div className="category-grid">{categories.map(({icon:Icon,title,desc})=><Link to="/explore" className="category-card" key={title}><span className="category-icon"><Icon size={23}/></span><span className="category-copy"><b>{title}</b><small>{desc}</small></span><ChevronRight className="category-arrow" size={18}/></Link>)}</div><div className="section-center-action"><Link to="/explore" className="section-outline-btn">Explore all reports <ArrowRight size={16}/></Link></div>
-  </section>
+  function requireAccount(event) {
+    if (!user) { event.preventDefault(); setShowAuthPrompt(true); }
+  }
 
-  <section className="landing-section how-section" id="how-it-works"><div className="landing-section-heading"><span className="landing-kicker">SIMPLE. CLEAR. COMMUNITY-POWERED.</span><h2>How <span>FindIt</span> works</h2><p>Three simple steps to help a lost belonging find its way back.</p></div>
-   <div className="steps-grid">{steps.map(({number,icon:Icon,title,desc})=><article className="step-card" key={number}><div className="step-top"><span className="step-icon"><Icon size={23}/></span><b>{number}</b></div><h3>{title}</h3><p>{desc}</p></article>)}</div>
-  </section>
+  function openLocationSearch(event) {
+    event.preventDefault();
+    navigate("/explore", {
+      state: {
+        browseFilters: { location, radius },
+        selectedLocation
+      }
+    });
+  }
 
-  <section className="about-section" id="about"><div className="about-inner"><div className="about-visual"><div className="about-orbit orbit-a"/><div className="about-orbit orbit-b"/><div className="about-center-icon"><HeartHandshake size={62}/></div><span className="about-float float-one"><Search size={18}/> Discover</span><span className="about-float float-two"><BadgeCheck size={18}/> Reconnect</span></div>
-   <div className="about-copy"><span className="landing-kicker">WHY FINDIT EXISTS</span><h2>Because every item has a <span>story.</span></h2><p>Misplacing something important can disrupt your day. FindIt brings lost and found reports into one organised place, making it easier for people in campuses, workplaces, transit hubs and local communities to help each other.</p><ul><li><CheckCircle2 size={18}/> One place to publish lost and found reports</li><li><CheckCircle2 size={18}/> Clear item details, categories and locations</li><li><CheckCircle2 size={18}/> Community-driven discovery and recovery</li><li><CheckCircle2 size={18}/> Account-based access and report management</li></ul><Link to="/register" className="findit-btn findit-btn-primary">Become a member <ArrowRight size={16}/></Link></div>
-  </div></section>
+  const statCards = [
+    { label: "Total reports", value: overview.stats.totalReports, icon: Package },
+    { label: "Lost items", value: overview.stats.lostItems, icon: Search },
+    { label: "Found items", value: overview.stats.foundItems, icon: CheckCircle2 },
+    { label: "Successfully reunited", value: overview.stats.successfullyReunited, icon: HeartHandshake }
+  ];
 
-  <section className="landing-section safety-section" id="safety"><div className="landing-section-heading"><span className="landing-kicker">YOUR TRUST MATTERS</span><h2>Find things. <span>Stay careful.</span></h2><p>Helpful tools and sensible precautions make the recovery process safer.</p></div>
-   <div className="safety-grid"><article className="safety-card"><span><LockKeyhole size={23}/></span><h3>Account-based reporting</h3><p>Sign in to manage your reports and keep your activity organised.</p></article><article className="safety-card"><span><MapPinned size={23}/></span><h3>Useful location details</h3><p>Share an approximate public location instead of exposing private addresses.</p></article><article className="safety-card"><span><BadgeCheck size={23}/></span><h3>Verify before handover</h3><p>Ask the claimant to describe unique details before returning an item.</p></article><article className="safety-card"><span><MessageCircle size={23}/></span><h3>Meet in a safe place</h3><p>Arrange handovers in a public, well-lit place and take someone along if needed.</p></article></div>
-   <p className="safety-note"><ShieldCheck size={16}/> FindIt helps people discover reports; always verify ownership and use your judgement before handing over an item.</p>
-  </section>
+  return <main className="aurora-home" id="top">
+    {showAuthPrompt && <div className="auth-prompt-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowAuthPrompt(false); }}>
+      <section className="auth-prompt-modal" role="dialog" aria-modal="true" aria-labelledby="home-auth-prompt-title">
+        <button type="button" className="auth-prompt-close" aria-label="Close" onClick={() => setShowAuthPrompt(false)}>×</button>
+        <span className="auth-prompt-icon"><LockKeyhole size={27}/></span>
+        <h2 id="home-auth-prompt-title">Join FindIt to create a report</h2>
+        <p>Create a free account or log in to report a lost or found item and manage your submissions.</p>
+        <div className="auth-prompt-actions">
+          <Link to="/login" state={{ from: "/dashboard/create-report" }} className="auth-prompt-login">Log in</Link>
+          <Link to="/register" state={{ from: "/dashboard/create-report" }} className="auth-prompt-register">Create account</Link>
+        </div>
+        <button type="button" className="auth-prompt-dismiss" onClick={() => setShowAuthPrompt(false)}>Maybe later</button>
+      </section>
+    </div>}
 
-  <section className="faq-section" id="faq"><div className="landing-section-heading"><span className="landing-kicker">NEED A LITTLE CLARITY?</span><h2>Frequently asked <span>questions</span></h2><p>Quick answers to help you get started with FindIt.</p></div><div className="faq-list">{faqs.map(({q,a})=><details className="faq-item" key={q}><summary><span>{q}</span><ChevronRight size={19}/></summary><p>{a}</p></details>)}</div></section>
+    <section className="aurora-hero">
+      <div className="aurora-orb aurora-orb-one"/><div className="aurora-orb aurora-orb-two"/>
+      <div className="aurora-hero-inner">
+        <div className="aurora-hero-copy">
+          <span className="aurora-eyebrow"><Sparkles size={14}/> COMMUNITY-POWERED LOST & FOUND</span>
+          <h1>Every lost item deserves a <span>second chance.</span></h1>
+          <p>Discover lost belongings, report found items and reconnect people with what matters. One helpful report can make a real difference.</p>
+          <div className="aurora-hero-actions">
+            <Link to="/dashboard/create-report?type=lost" onClick={requireAccount} className="aurora-button aurora-button-primary">Report lost item <ArrowRight size={17}/></Link>
+            <Link to="/dashboard/create-report?type=found" onClick={requireAccount} className="aurora-button aurora-button-glass">Report found item <Package size={17}/></Link>
+            <Link to="/explore" className="aurora-text-link">Browse items <ArrowUpRight size={17}/></Link>
+          </div>
+          <div className="aurora-hero-note"><ShieldCheck size={16}/> Browse public reports. Sign in when you’re ready to publish one.</div>
+        </div>
+        <div className="aurora-hero-visual" aria-label="Illustration representing searching for lost belongings">
+          <div className="aurora-visual-ring ring-one"/><div className="aurora-visual-ring ring-two"/>
+          <div className="aurora-visual-core"><div className="aurora-search-glass"><Search size={76} strokeWidth={1.5}/></div><div className="aurora-core-spark"><Sparkles size={25}/></div></div>
+          <div className="aurora-float-card float-wallet"><span><Wallet size={21}/></span><div><b>Lost wallet?</b><small>Start with a search</small></div></div>
+          <div className="aurora-float-card float-pin"><span><MapPin size={21}/></span><div><b>Nearby reports</b><small>Explore your community</small></div></div>
+          <div className="aurora-float-dot dot-one"/><div className="aurora-float-dot dot-two"/>
+        </div>
+      </div>
+      <div className="aurora-hero-bottom"><span>FindIt connects people with their belongings</span><span><span className="aurora-live-dot"/> Real community reports</span></div>
+    </section>
 
-  <section className="final-cta"><div className="final-cta-copy"><span className="landing-kicker">LET’S BRING BELONGINGS BACK</span><h2>Someone may have found<br/>what you’re looking for.</h2><p>Join the FindIt community. Post a report, browse items and help make a reunion happen.</p></div><div className="final-cta-actions"><Link to="/register" className="final-cta-primary">Create free account <ArrowRight size={17}/></Link><Link to="/explore" className="final-cta-secondary">Browse reports</Link></div></section>
+    <section className="aurora-stats-section" aria-label="FindIt community statistics">
+      <div className="aurora-stats-grid">
+        {statCards.map(({ label, value, icon: Icon }) => <article className="aurora-stat-card" key={label}>
+          <span className="aurora-stat-icon"><Icon size={20}/></span>
+          <div><strong>{overviewLoading ? "—" : value.toLocaleString("en-IN")}</strong><span>{label}</span></div>
+        </article>)}
+      </div>
+      {overviewError && <p className="aurora-data-note" role="status">{overviewError}</p>}
+    </section>
 
-  <section className="trust-strip"><div className="trust-brand"><GraduationCap size={24}/><b>Students</b></div><div className="trust-brand"><TrainFront size={24}/><b>Travelers</b></div><span className="trust-divider"/><p>Built for campuses, workplaces and local communities</p><span className="trust-divider"/><div className="trust-brand"><Building2 size={24}/><b>Universities</b></div><div className="trust-brand"><ShieldCheck size={24}/><b>Public Places</b></div></section>
-  <footer className="home-footer" id="contact"><div className="footer-main"><Link to="/" className="home-brand"><span className="home-brand-mark"><Search size={22}/></span>FindIt</Link><p>A community-powered way to report, discover and reunite lost belongings.</p></div><div className="footer-links"><b>Explore</b><Link to="/explore">Browse reports</Link><Link to="/dashboard/create-report" onClick={requireAccount}>Report an item</Link><a href="#categories">Categories</a></div><div className="footer-links"><b>FindIt</b><a href="#about">About us</a><a href="#how-it-works">How it works</a><a href="#safety">Safety tips</a><a href="#faq">FAQs</a></div><div className="footer-bottom" id="footer"><span>© 2026 FindIt. All rights reserved.</span><span>Made to help belongings find their way home.</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>Back to top ↑</a></div></footer>
- </main>;
+    <section className="aurora-section aurora-category-section" id="categories">
+      <div className="aurora-section-heading">
+        <div><span className="aurora-kicker">EXPLORE CATEGORIES</span><h2>Start with what you’re <span>looking for.</span></h2><p>Choose a category to discover matching lost and found reports.</p></div>
+        <Link to="/explore" className="aurora-section-link">All reports <ArrowRight size={16}/></Link>
+      </div>
+      <div className="aurora-category-grid">
+        {categoryCards.map(({ name, icon: Icon, description }) => {
+          const count = overview.categories.find(category => category.name === name)?.count ?? 0;
+          return <Link to={`/explore?category=${encodeURIComponent(name)}`} className="aurora-category-card" key={name}>
+            <span className="aurora-category-icon"><Icon size={22}/></span>
+            <span className="aurora-category-copy"><b>{name}</b><small>{description}</small><em>{overviewLoading ? "Loading count…" : `${count.toLocaleString("en-IN")} reports`}</em></span>
+            <ChevronRight size={18} className="aurora-category-arrow"/>
+          </Link>;
+        })}
+      </div>
+    </section>
+
+    <section className="aurora-recent-section" id="recent-reports">
+      <div className="aurora-section aurora-recent-inner">
+        <div className="aurora-section-heading">
+          <div><span className="aurora-kicker">FROM THE COMMUNITY</span><h2>Recently <span>reported items.</span></h2><p>Explore the latest open reports published by FindIt members.</p></div>
+          <Link to="/explore" className="aurora-section-link">View all reports <ArrowRight size={16}/></Link>
+        </div>
+        <div className="aurora-tabs" role="tablist" aria-label="Filter recent reports">
+          {[["all","All items"],["lost","Lost items"],["found","Found items"]].map(([value,label]) => <button type="button" role="tab" aria-selected={recentTab===value} className={recentTab===value?"active":""} onClick={()=>setRecentTab(value)} key={value}>{label}</button>)}
+        </div>
+        {overviewLoading ? <div className="aurora-loading-state"><RotateCcw size={20} className="aurora-spin"/> Loading recent reports…</div>
+          : overviewError ? <div className="aurora-empty-state"><Package size={30}/><b>Reports are unavailable</b><span>Refresh the page to try loading community reports again.</span></div>
+          : recentItems.length ? <div className="aurora-recent-grid">{recentItems.slice(0,4).map(item=><ItemCard item={item} key={item._id}/>)}</div>
+          : <div className="aurora-empty-state"><Package size={30}/><b>{recentTab==="all"?"No reports have been published yet":`No ${recentTab} reports yet`}</b><span>When community members publish reports, they’ll appear here.</span><Link to="/dashboard/create-report" onClick={requireAccount}>Be the first to report an item <ArrowRight size={15}/></Link></div>}
+      </div>
+    </section>
+
+    <section className="aurora-location-section" id="nearby">
+      <div className="aurora-location-panel">
+        <div className="aurora-location-copy"><span className="aurora-kicker">DISCOVER AROUND YOU</span><h2>Find items <span>near you.</span></h2><p>Search reports by a city, neighbourhood, campus or landmark. Use your current location for radius-based discovery.</p>
+          <form className="aurora-location-form" onSubmit={openLocationSearch}>
+            <LocationAutocomplete value={location} onChange={value=>{setLocation(value);setSelectedLocation(null);}} onSelect={setSelectedLocation} placeholder="Enter a city, area or landmark"/>
+            <label className="aurora-radius-label"><span>Search radius</span><select value={radius} onChange={event=>setRadius(event.target.value)}><option value="1">1 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="any">Any distance</option></select></label>
+            <button type="submit" className="aurora-button aurora-button-primary">Search nearby reports <ArrowRight size={16}/></button>
+          </form>
+        </div>
+        <div className="aurora-location-art"><div className="aurora-map-grid"/><div className="aurora-map-pin pin-main"><MapPin size={31}/></div><div className="aurora-map-pin pin-small pin-a"><Package size={17}/></div><div className="aurora-map-pin pin-small pin-b"><KeyRound size={17}/></div><div className="aurora-map-circle circle-a"/><div className="aurora-map-circle circle-b"/><span className="aurora-map-label label-a">Community</span><span className="aurora-map-label label-b">Nearby search</span></div>
+      </div>
+    </section>
+
+    <section className="aurora-section aurora-how-section" id="how-it-works">
+      <div className="aurora-section-heading centered"><div><span className="aurora-kicker">SIMPLE STEPS, REAL HELP</span><h2>How <span>FindIt works.</span></h2><p>A clear path from a missing belonging to a possible reunion.</p></div></div>
+      <div className="aurora-steps-grid">{steps.map(({ icon: Icon, number, title, text })=><article className="aurora-step-card" key={number}><div className="aurora-step-top"><span className="aurora-step-icon"><Icon size={23}/></span><b>{number}</b></div><h3>{title}</h3><p>{text}</p></article>)}</div>
+    </section>
+
+    <section className="aurora-benefits-section" id="why-findit">
+      <div className="aurora-section">
+        <div className="aurora-section-heading centered"><div><span className="aurora-kicker">BUILT AROUND WHAT MATTERS</span><h2>A more thoughtful way to <span>find and return.</span></h2><p>Practical tools that help people share useful information and discover relevant reports.</p></div></div>
+        <div className="aurora-benefits-grid">{benefits.map(({ icon: Icon, title, text })=><article className="aurora-benefit-card" key={title}><span><Icon size={21}/></span><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section className="aurora-final-cta">
+      <div className="aurora-cta-glow"/>
+      <div><span className="aurora-kicker">A SMALL ACT CAN MEAN A LOT</span><h2>Found something? <span>Make someone’s day.</span></h2><p>Your small action could help someone reconnect with something important.</p></div>
+      <div className="aurora-cta-actions"><Link to="/dashboard/create-report?type=found" onClick={requireAccount} className="aurora-button aurora-button-white">Report found item <ArrowRight size={16}/></Link><Link to="/explore" className="aurora-button aurora-button-cta-outline">Explore reports</Link></div>
+    </section>
+
+    <footer className="aurora-footer" id="contact">
+      <div className="aurora-footer-main">
+        <div className="aurora-footer-brand"><Link to="/" className="aurora-brand"><span className="aurora-brand-mark"><Search size={20}/></span>FindIt</Link><p>A community-powered platform to report, discover and help reunite lost belongings.</p></div>
+        <div className="aurora-footer-links"><b>Explore</b><Link to="/explore">Browse reports</Link><a href="#categories">Categories</a><a href="#nearby">Find nearby</a></div>
+        <div className="aurora-footer-links"><b>Quick links</b><Link to="/dashboard/create-report" onClick={requireAccount}>Report an item</Link><a href="#how-it-works">How it works</a><a href="#why-findit">Why FindIt</a></div>
+        <div className="aurora-footer-links"><b>Account</b>{user?<Link to="/dashboard">My dashboard</Link>:<><Link to="/login">Log in</Link><Link to="/register">Create account</Link></>}<a href="#top" onClick={event=>{event.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>Back to top ↑</a></div>
+      </div>
+      <div className="aurora-footer-bottom"><span>© {new Date().getFullYear()} FindIt. All rights reserved.</span><span>Built to help belongings find their way home.</span></div>
+    </footer>
+  </main>;
 }
