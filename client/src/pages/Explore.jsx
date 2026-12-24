@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Search, SlidersHorizontal, PackageSearch, PlusCircle, LockKeyhole, MapPin } from "lucide-react";
 import api from "../services/api";
 import ItemCard from "../components/ItemCard";
@@ -16,11 +16,13 @@ const sortOptions = [{ value: "newest", label: "Newest first" }, { value: "oldes
 
 export default function Explore() {
   const { user } = useAuth();
+  const routeLocation = useLocation();
+  const initialSearch = new URLSearchParams(routeLocation.search);
   const [showAuthPrompt, setShowAuthPrompt] = useState(false);
   const [availableCategories, setAvailableCategories] = useState(categories.slice(1));
   const categoryOptions = [{ value: "All categories", label: "All categories" }, ...availableCategories.map(category => ({ value: category, label: category }))];
-  const [filters, setFilters] = useState({ q: "", type: "all", category: "All categories", location: "", sort: "newest", radius: "10", dateFrom: "", dateTo: "" });
-  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [filters, setFilters] = useState({ q: initialSearch.get("q") || "", type: "all", category: initialSearch.get("category") || "All categories", location: routeLocation.state?.browseFilters?.location || initialSearch.get("location") || "", sort: "newest", radius: routeLocation.state?.browseFilters?.radius || "10", dateFrom: "", dateTo: "" });
+  const [selectedLocation, setSelectedLocation] = useState(routeLocation.state?.selectedLocation || null);
   const [items, setItems] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
