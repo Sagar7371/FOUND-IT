@@ -1,13 +1,13 @@
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
-import { LogOut, Search, UserRound, Menu, X, Bookmark, MessageCircle } from "lucide-react";
-import { useState } from "react";
+import { LogOut, Search, UserRound, Menu, X, Bookmark, MessageCircle, Sun, Moon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);\n  const [darkMode,setDarkMode]=useState(()=>typeof window!=="undefined"&&localStorage.getItem("findit-theme")==="dark");\n  useEffect(()=>{document.documentElement.dataset.theme=darkMode?"dark":"light";localStorage.setItem("findit-theme",darkMode?"dark":"light");},[darkMode]);\n  const avatarUrl=user?.avatar||user?.profileImage||user?.photoURL||user?.image||"";\n  const avatarSrc=avatarUrl?(avatarUrl.startsWith("http")?avatarUrl:((import.meta.env.VITE_API_URL||"http://localhost:5000/api").replace(/\\/api\\/?$/,"")+"/"+avatarUrl.replace(/^\\/+/, ""))):"";\n  const initials=(user?.name||"User").trim().split(/\\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase();
   const isAdminArea = location.pathname.startsWith("/admin");
   const closeMenu = () => setMenuOpen(false);
 
@@ -43,8 +43,8 @@ export default function Navbar() {
           {user && <button className="mobile-menu-logout" onClick={handleLogout}><LogOut size={16}/> Logout</button>}
           {!user && <><Link className="mobile-menu-login" to="/login" onClick={closeMenu}>Login</Link><Link className="mobile-menu-signup" to="/register" onClick={closeMenu}>Sign Up</Link></>}
         </nav>
-        <div className="nav-actions">
-          {user ? <><Link className="nav-feature-link" to="/saved" title="Saved reports"><Bookmark size={17}/></Link><Link className="nav-feature-link" to="/inbox" title="Inbox"><MessageCircle size={17}/></Link><Link className="nav-user" to={user.role === "admin" ? "/admin" : "/dashboard"}><UserRound size={16}/><span>{user.name.split(" ")[0]}</span></Link><button className="findit-nav-btn" onClick={handleLogout}><LogOut size={16}/><span>Logout</span></button></> : <><Link className="findit-login" to="/login">Login</Link><Link className="findit-signup" to="/register">Sign Up</Link></>}
+        <div className="nav-actions">\n          <button type="button" className="findit-theme-toggle" onClick={()=>setDarkMode(value=>!value)} aria-label={darkMode?"Switch to light mode":"Switch to dark mode"} title={darkMode?"Light mode":"Dark mode"}>{darkMode?<Sun size={18}/>:<Moon size={18}/>}<span>{darkMode?"Light":"Dark"}</span></button>
+          {user ? <><Link className="nav-feature-link" to="/saved" title="Saved reports"><Bookmark size={17}/></Link><Link className="nav-feature-link" to="/inbox" title="Inbox"><MessageCircle size={17}/></Link><Link className="nav-user" to={user.role === "admin" ? "/admin" : "/dashboard"} title={`Signed in as ${user.name}`}><span className="findit-profile-avatar">{avatarSrc?<img src={avatarSrc} alt={`${user.name} profile`}/>:initials||<UserRound size={17}/>}</span><span>{user.name.split(" ")[0]}</span></Link><button className="findit-nav-btn" onClick={handleLogout}><LogOut size={16}/><span>Logout</span></button></> : <><Link className="findit-login" to="/login">Login</Link><Link className="findit-signup" to="/register">Sign Up</Link></>}
         </div>
         <button className="mobile-menu-toggle" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X size={21}/> : <Menu size={21}/>}</button>
       </div>
