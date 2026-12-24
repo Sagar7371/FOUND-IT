@@ -689,3 +689,37 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
   .item-card-body { padding:15px; }
   .location-search-toolbar .location-input-wrap { grid-template-columns:auto minmax(0,1fr); }
 }
+
+
+/* Keep the currently opened Browse filter above every neighbouring control. */
+.location-search-toolbar {
+  position: relative;
+  z-index: 5;
+  overflow: visible !important;
+}
+.location-search-toolbar .custom-filter {
+  z-index: 1;
+  isolation: auto;
+}
+.location-search-toolbar .custom-filter.is-open {
+  z-index: 80;
+}
+.location-search-toolbar .custom-filter.is-open .filter-dropdown-menu {
+  z-index: 9999;
+}
+.location-search-toolbar .filter-dropdown-menu {
+  min-width: 100%;
+  max-width: min(320px, calc(100vw - 40px));
+}
+.location-search-toolbar .custom-filter.is-open .filter-dropdown-trigger {
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  .location-search-toolbar .custom-filter.is-open {
+    z-index: 100;
+  }
+  .location-search-toolbar .filter-dropdown-menu {
+    max-height: min(260px, 42vh);
+  }
+}
