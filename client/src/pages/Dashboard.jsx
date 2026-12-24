@@ -9,7 +9,8 @@ import { Bookmark,MessageCircle } from "lucide-react";
 export default function Dashboard() {
   const {user}=useAuth();
   const location=useLocation();
-  const [items,setItems]=useState([]);\n  const [summary,setSummary]=useState(null);
+  const [items,setItems]=useState([]);
+  const [summary,setSummary]=useState(null);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
   const [notice,setNotice]=useState(location.state?.notice || "");
