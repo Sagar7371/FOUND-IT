@@ -415,3 +415,78 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 [data-theme="dark"] .auth-prompt-modal p { color:#b1bdd0; }
 [data-theme="dark"] .auth-prompt-close { background:#26334a; color:#e2e8f4; }
 [data-theme="dark"] .auth-prompt-icon { background:#30265a; color:#d3c5ff; }
+
+
+/* Clear hover and keyboard feedback for the main navigation and landing-page actions. */
+.findit-navbar .nav-links a,
+.findit-navbar .findit-login,
+.findit-navbar .findit-signup,
+.findit-navbar .nav-bell,
+.findit-navbar .nav-user,
+.findit-navbar .mobile-menu-toggle {
+  transition: color .2s ease, background .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease;
+}
+.findit-navbar .nav-links a:hover,
+.findit-navbar .nav-links a:focus-visible {
+  color: #245bd8;
+  background: #eef4ff;
+  border-radius: 9px;
+  transform: translateY(-1px);
+}
+.findit-navbar .findit-login:hover,
+.findit-navbar .findit-login:focus-visible,
+.findit-navbar .findit-signup:hover,
+.findit-navbar .findit-signup:focus-visible,
+.findit-navbar .nav-bell:hover,
+.findit-navbar .nav-user:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, .14);
+}
+.findit-navbar .findit-login:hover { color: #1d4ed8; }
+.findit-navbar .findit-signup:hover { background: #1d4ed8; }
+.findit-navbar .nav-bell:hover { color: #245bd8; background: #eef4ff; }
+.findit-navbar .mobile-menu-toggle:hover { background: #ebe5ff; transform: translateY(-1px); }
+.findit-navbar a:focus-visible,
+.findit-navbar button:focus-visible {
+  outline: 3px solid #a995ff;
+  outline-offset: 3px;
+}
+.home-page .findit-btn,
+.home-page .view-all-link,
+.home-page .category-card,
+.home-page .section-outline-btn,
+.home-page .final-cta-primary,
+.home-page .final-cta-secondary,
+.home-page .reunite-card a {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease,
+    color .2s ease, border-color .2s ease;
+}
+.home-page .findit-btn:hover,
+.home-page .view-all-link:hover,
+.home-page .category-card:hover,
+.home-page .section-outline-btn:hover,
+.home-page .final-cta-primary:hover,
+.home-page .final-cta-secondary:hover,
+.home-page .reunite-card a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, .14);
+}
+.home-page .findit-btn:active,
+.home-page .view-all-link:active,
+.home-page .category-card:active,
+.home-page .section-outline-btn:active,
+.home-page .final-cta-primary:active,
+.home-page .final-cta-secondary:active {
+  transform: translateY(0) scale(.99);
+}
+.home-page #how-it-works,
+.home-page #about,
+.home-page #contact {
+  scroll-margin-top: 92px;
+}
+@media (max-width: 760px) {
+  .home-page #how-it-works,
+  .home-page #about,
+  .home-page #contact { scroll-margin-top: 72px; }
+}
