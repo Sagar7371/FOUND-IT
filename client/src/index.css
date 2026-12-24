@@ -1155,3 +1155,44 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
  .stat-card,.dashboard-feature-links .btn,.action-tile,.findit-dashboard-tabs button,.findit-assistant-message,.findit-assistant-panel form button,.findit-assistant-launch,.findit-inbox-row{transition:none}
  .stat-card:hover,.dashboard-feature-links .btn:hover,.action-tile:hover,.findit-dashboard-tabs button:hover,.findit-assistant-message:hover,.findit-assistant-panel form button:hover,.findit-assistant-launch:hover,.findit-inbox-row:hover{transform:none}
 }
+
+/* Refined dashboard spacing and readable FindIt Assistant */
+.dashboard-page{padding-top:clamp(52px,6vw,78px)!important}
+.dashboard-heading{padding-top:12px!important;margin-top:0!important;margin-bottom:34px!important;align-items:center!important}
+.dashboard-welcome-title{margin-top:8px!important;margin-bottom:14px!important;line-height:1.28!important;padding-top:3px!important;padding-bottom:5px!important;overflow:visible!important}
+.dashboard-heading .muted{font-weight:550!important;line-height:1.65!important}
+.findit-assistant-panel>header{min-height:76px}
+.findit-assistant-panel>header b{font-size:16px;font-weight:800;letter-spacing:.1px}
+.findit-assistant-panel>header small{font-size:12px;font-weight:600;letter-spacing:.1px}
+.findit-assistant-messages{scroll-behavior:smooth}
+.findit-assistant-message{font-size:14px;font-weight:550;line-height:1.65;color:#26334a;padding:13px 14px;border-radius:15px;box-shadow:0 2px 8px rgba(30,41,59,.035);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.findit-assistant-message:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(50,60,110,.09);border-color:#c9c0fa}
+.findit-assistant-message.user{font-weight:650;color:#32256c;background:linear-gradient(135deg,#f0edff,#eaf2ff)}
+.findit-assistant-message.assistant{font-weight:550}
+.findit-assistant-suggestions>b{font-size:13px;font-weight:800;color:#394766}
+.findit-assistant-suggestions>div{padding:9px 10px;border:1px solid #e9eaf3;border-radius:11px;background:#fff;transition:all .18s ease}
+.findit-assistant-suggestions>div:hover{border-color:#a99aed;background:#f8f6ff;transform:translateX(3px)}
+.findit-assistant-suggestions strong{font-size:13px;font-weight:800;color:#24324a}
+.findit-assistant-suggestions small{font-size:12px;font-weight:600;color:#65738b}
+.findit-assistant-panel form input{font-size:14px;font-weight:550}
+.findit-assistant-panel form button{transition:transform .18s ease,box-shadow .18s ease}
+.findit-assistant-panel form button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 18px #7047eb55}
+.findit-assistant-disclaimer{font-size:11px;font-weight:550;color:#64748b}
+.stat-card{padding:24px;gap:10px}
+.stat-card .stat-label{font-size:14px!important;font-weight:750!important}
+.stat-card strong{font-weight:800;letter-spacing:-.03em}
+.stat-card small{font-size:13px!important;font-weight:650!important}
+.stat-card small a:hover{color:#3987ff;text-decoration:underline}
+.dashboard-feature-links .btn,.action-tile,.findit-dashboard-tabs button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.dashboard-feature-links .btn:hover,.action-tile:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(54,75,130,.10)}
+@media(max-width:640px){
+ .dashboard-page{padding-top:42px!important}
+ .dashboard-heading{padding-top:10px!important;align-items:flex-start!important;gap:14px!important;margin-bottom:24px!important}
+ .dashboard-welcome-title{font-size:clamp(27px,8vw,36px)!important;line-height:1.3!important;margin-top:5px!important;overflow-wrap:anywhere}
+ .findit-assistant-message{font-size:14px;line-height:1.6}
+ .findit-assistant-panel>header{min-height:72px}
+}
+@media(prefers-reduced-motion:reduce){
+ .findit-assistant-message,.findit-assistant-suggestions>div,.findit-assistant-panel form button,.dashboard-feature-links .btn,.action-tile{transition:none}
+ .findit-assistant-message:hover,.findit-assistant-suggestions>div:hover,.dashboard-feature-links .btn:hover,.action-tile:hover{transform:none}
+}
