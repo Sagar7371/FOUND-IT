@@ -1226,3 +1226,115 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 .findit-contact-poster{min-height:44px;box-shadow:0 7px 18px rgba(87,68,210,.18);transition:transform .2s ease,box-shadow .2s ease}
 .findit-contact-poster:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(87,68,210,.28)}
 @media(max-width:520px){.findit-poster-profile{padding:12px;gap:10px}.findit-poster-avatar{width:46px;height:46px;flex-basis:46px}.findit-poster-badge{display:none}.findit-contact-poster{width:100%;justify-content:center}}
+
+
+/* FindIt responsive theme control and signed-in profile */
+.findit-navbar .nav-inner{gap:clamp(10px,1.5vw,22px)}
+.findit-navbar .nav-links{gap:clamp(12px,1.7vw,24px)}
+.findit-navbar .nav-links a{white-space:nowrap}
+.findit-navbar .nav-actions{gap:9px;flex-shrink:0}
+.findit-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid #e3e7f0;border-radius:999px;background:#f7f8fc;color:#34435e;font-size:12px;font-weight:750;transition:all .2s ease}
+.findit-theme-toggle:hover{transform:translateY(-2px);border-color:#b9a9f3;background:#f1edff;color:#5c3bc4;box-shadow:0 6px 15px rgba(80,60,170,.12)}
+.findit-profile-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;overflow:hidden;border:2px solid #e4ddff;border-radius:50%;background:linear-gradient(135deg,#7047eb,#3987ff);color:#fff;font-size:11px;font-weight:850;box-shadow:0 2px 8px rgba(70,55,150,.14)}
+.findit-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.findit-navbar .nav-user{display:inline-flex;align-items:center;gap:8px;padding:4px 9px 4px 4px;border:1px solid transparent;border-radius:999px;transition:all .2s ease}
+.findit-navbar .nav-user:hover{background:#f4f1ff;border-color:#e5ddff;transform:translateY(-1px)}
+.mobile-menu-toggle{flex-shrink:0}
+@media(max-width:1050px) and (min-width:761px){
+ .findit-navbar .nav-inner{width:calc(100% - 28px);gap:9px}
+ .findit-navbar .nav-links{gap:11px}
+ .findit-navbar .nav-links a{font-size:12px}
+ .findit-navbar .nav-actions{gap:5px}
+ .findit-navbar .findit-nav-btn{padding:8px 10px}
+ .findit-theme-toggle{padding:0 9px}
+}
+@media(max-width:760px){
+ .findit-navbar .nav-inner{gap:7px}
+ .findit-navbar .nav-actions{display:flex;gap:6px;margin-left:auto}
+ .findit-navbar .nav-actions .findit-theme-toggle{display:inline-flex;min-width:38px;width:38px;height:38px;padding:0;border-radius:12px}
+ .findit-navbar .nav-actions .findit-theme-toggle span{display:none}
+ .findit-navbar .nav-actions .nav-user{display:inline-flex;min-width:38px;width:38px;height:38px;margin:0;padding:2px;justify-content:center;border:0}
+ .findit-navbar .nav-actions .nav-user>span:not(.findit-profile-avatar){display:none}
+ .findit-navbar .nav-actions .findit-profile-avatar{width:34px;height:34px}
+ .findit-navbar .nav-actions .nav-feature-link,.findit-navbar .nav-actions .findit-nav-btn{display:none}
+ .mobile-menu-toggle{width:38px;height:38px;margin-left:1px}
+ .findit-navbar .nav-links.mobile-open{max-height:calc(100dvh - 80px);overflow-y:auto}
+}
+@media(max-width:380px){
+ .findit-navbar .nav-inner{width:calc(100% - 20px)}
+ .findit-navbar .home-brand{gap:6px;font-size:17px}
+ .findit-navbar .home-brand-mark{width:32px;height:32px}
+ .findit-navbar .nav-actions{gap:3px}
+ .findit-navbar .mobile-menu-toggle{width:35px;height:35px}
+}
+
+/* Global dark theme: preserve contrast across pages, forms, cards, chat and overlays */
+:root[data-theme="dark"]{color-scheme:dark;--ink:#edf2ff;--muted:#aab6cc;--line:#303b52;background:#101525;color:#edf2ff}
+:root[data-theme="dark"] body{background:#101525;color:#edf2ff}
+:root[data-theme="dark"] .navbar,:root[data-theme="dark"] .findit-navbar{background:rgba(17,24,42,.94);border-color:#303b52;color:#edf2ff}
+:root[data-theme="dark"] .findit-navbar .nav-links a,:root[data-theme="dark"] .findit-navbar .nav-user{color:#d8e1f3}
+:root[data-theme="dark"] .findit-navbar .nav-links a:hover,:root[data-theme="dark"] .findit-navbar .nav-user:hover{background:#25223f;color:#c9baff}
+:root[data-theme="dark"] .findit-theme-toggle{background:#222b40;border-color:#3b4861;color:#f7d77a}
+:root[data-theme="dark"] .findit-theme-toggle:hover{background:#30294d;border-color:#7965c8;color:#fff}
+:root[data-theme="dark"] .home-brand,:root[data-theme="dark"] .brand{color:#f3f6ff}
+:root[data-theme="dark"] .dashboard-page,:root[data-theme="dark"] .report-page,:root[data-theme="dark"] .explore-page,:root[data-theme="dark"] main{color:#e7edf9}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] h4,:root[data-theme="dark"] strong,:root[data-theme="dark"] b{color:#f0f4ff}
+:root[data-theme="dark"] p,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .dashboard-heading .muted{color:#b0bdd2}
+:root[data-theme="dark"] .dashboard-panel,:root[data-theme="dark"] .stat-card,:root[data-theme="dark"] .report-form,:root[data-theme="dark"] .item-card,:root[data-theme="dark"] .item-detail-content,:root[data-theme="dark"] .findit-chat-window,:root[data-theme="dark"] .findit-inbox-row,:root[data-theme="dark"] .auth-card,:root[data-theme="dark"] .feature-card{background:#192338;border-color:#35425b;color:#e8eefb}
+:root[data-theme="dark"] .item-card h3,:root[data-theme="dark"] .listing-heading h2,:root[data-theme="dark"] .detail-info span,:root[data-theme="dark"] .detail-facts,:root[data-theme="dark"] .findit-inbox-row{color:#e3ebfa}
+:root[data-theme="dark"] .item-description,:root[data-theme="dark"] .item-card-meta,:root[data-theme="dark"] .item-card-footer,:root[data-theme="dark"] .stat-label,:root[data-theme="dark"] .stat-card small,:root[data-theme="dark"] .findit-inbox-copy small{color:#aebbd0!important}
+:root[data-theme="dark"] .explore-toolbar,:root[data-theme="dark"] .search-field,:root[data-theme="dark"] .detail-info,:root[data-theme="dark"] .findit-poster-profile{background:#192338;border-color:#35425b;color:#e8eefb}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .filter-input,:root[data-theme="dark"] .search-field input,:root[data-theme="dark"] .report-fields input,:root[data-theme="dark"] .report-fields select,:root[data-theme="dark"] .report-fields textarea,:root[data-theme="dark"] .contact-field input{background:#111a2b!important;border-color:#40506a!important;color:#f1f5ff!important}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#93a2ba}
+:root[data-theme="dark"] label,:root[data-theme="dark"] .form-stack label,:root[data-theme="dark"] .report-fields label{color:#d5deef}
+:root[data-theme="dark"] .auth-page{background:linear-gradient(145deg,#111a2b,#151f33 55%,#18243b)}
+:root[data-theme="dark"] .upload-zone,:root[data-theme="dark"] .empty-state,:root[data-theme="dark"] .item-image-placeholder{background:#202c43;border-color:#43516a;color:#bdc9dc}
+:root[data-theme="dark"] .action-tile,:root[data-theme="dark"] .findit-dashboard-tabs button{background:#202c43;border-color:#3b4962;color:#e3ebfa}
+:root[data-theme="dark"] .findit-dashboard-tabs button.active{background:#3a2c67;border-color:#7965c8;color:#fff}
+:root[data-theme="dark"] .findit-chat-messages,:root[data-theme="dark"] .findit-assistant-messages{background:#111a2b}
+:root[data-theme="dark"] .findit-chat-messages article,:root[data-theme="dark"] .findit-assistant-message{background:#202c43;border-color:#3b4962;color:#e8eefb}
+:root[data-theme="dark"] .findit-chat-messages article.mine,:root[data-theme="dark"] .findit-assistant-message.user{background:#33275d;border-color:#59458d;color:#fff}
+:root[data-theme="dark"] .findit-chat-window>header,:root[data-theme="dark"] .findit-chat-window>form,:root[data-theme="dark"] .findit-assistant-panel form{border-color:#35425b}
+:root[data-theme="dark"] .findit-assistant-panel{background:#192338;border-color:#35425b;color:#edf2ff}
+:root[data-theme="dark"] .findit-assistant-panel form input{background:#111a2b;color:#fff;border-color:#40506a}
+:root[data-theme="dark"] .findit-assistant-disclaimer,:root[data-theme="dark"] .findit-chat-window>header small,:root[data-theme="dark"] .findit-chat-messages article small{color:#aebbd0}
+:root[data-theme="dark"] .findit-assistant-suggestions>div{background:#202c43;border-color:#3b4962}
+:root[data-theme="dark"] .findit-assistant-suggestions strong,:root[data-theme="dark"] .findit-assistant-suggestions small{color:#d5def0}
+:root[data-theme="dark"] .findit-poster-info strong{color:#f0f4ff}
+:root[data-theme="dark"] .findit-poster-info small{color:#b4c0d4}
+:root[data-theme="dark"] .findit-poster-badge{background:#293959;color:#dce7ff}
+:root[data-theme="dark"] .findit-poster-profile{background:linear-gradient(120deg,#1a2340,#1b2a43)}
+:root[data-theme="dark"] .findit-view-report,:root[data-theme="dark"] .findit-message-read{color:#b9a8ff}
+:root[data-theme="dark"] .item-message-action{background:#302651;border-color:#6552a0;color:#e5dcff}
+:root[data-theme="dark"] .item-message-action:hover{background:linear-gradient(110deg,#7047eb,#3987ff);color:#fff}
+:root[data-theme="dark"] .privacy-note{background:#202c43;color:#c0cce0}
+:root[data-theme="dark"] .footer{border-color:#35425b;color:#aebbd0}
+:root[data-theme="dark"] .findit-navbar .nav-links.mobile-open{background:#192338;border-color:#35425b}
+:root[data-theme="dark"] .findit-navbar .nav-links a{color:#e3ebfa}
+:root[data-theme="dark"] .findit-navbar .nav-links a.active{background:#302651;color:#d7caff}
+:root[data-theme="dark"] .mobile-menu-dashboard,:root[data-theme="dark"] .mobile-menu-login{background:#302651;color:#e5dcff}
+:root[data-theme="dark"] .mobile-menu-logout{color:#fff}
+:root[data-theme="dark"] .findit-poster-profile:hover{border-color:#7965c8}
+:root[data-theme="dark"] .stat-icon{background:#293959;color:#9dbdff}
+:root[data-theme="dark"] .stat-icon.amber{background:#46351e;color:#f6c76d}
+:root[data-theme="dark"] .stat-icon.green{background:#183d35;color:#75dfb0}
+:root[data-theme="dark"] .btn-ghost{color:#c6d2e5}
+:root[data-theme="dark"] .btn-outline{background:#202c43;border-color:#465571;color:#e3ebfa}
+:root[data-theme="dark"] .btn-ghost:hover,:root[data-theme="dark"] .btn-outline:hover{background:#2a3852}
+:root[data-theme="dark"] .success-message{background:#15382c;border-color:#27684b;color:#9ce3bd}
+:root[data-theme="dark"] .form-error{background:#421f2a;border-color:#773744;color:#ffb9c2}
+:root[data-theme="dark"] .findit-inbox-row:hover{background:#222e46;border-color:#7965c8}
+:root[data-theme="dark"] .findit-navbar .findit-signup,:root[data-theme="dark"] .mobile-menu-signup{color:#fff}
+:root[data-theme="dark"] .findit-assistant-panel>header{color:#fff}
+:root[data-theme="dark"] .item-type-badge{background:#202c43}
+:root[data-theme="dark"] .status-dot{background:#293959;color:#b9d0ff}
+:root[data-theme="dark"] .status-dot.resolved{background:#183d35;color:#75dfb0}
+:root[data-theme="dark"] .detail-info b{color:#aebbd0}
+:root[data-theme="dark"] .findit-chat-window>form input{background:#111a2b;color:#fff;border-color:#40506a}
+:root[data-theme="dark"] .findit-dashboard-tabs button:hover,:root[data-theme="dark"] .action-tile:hover{background:#2a3852;border-color:#7965c8}
+:root[data-theme="dark"] .findit-navbar .nav-actions .nav-user:hover{background:#302651}
+:root[data-theme="dark"] .findit-navbar .nav-actions .findit-nav-btn{color:#fff}
+:root[data-theme="dark"] .home-page{background:#101525;color:#edf2ff}
+:root[data-theme="dark"] .home-page .home-section,:root[data-theme="dark"] .home-page section{color:#edf2ff}
+:root[data-theme="dark"] .home-page .section-heading h2,:root[data-theme="dark"] .home-page h1,:root[data-theme="dark"] .home-page h2,:root[data-theme="dark"] .home-page h3{color:#f0f4ff}
+:root[data-theme="dark"] .home-page p,:root[data-theme="dark"] .home-page .muted{color:#b0bdd2}
