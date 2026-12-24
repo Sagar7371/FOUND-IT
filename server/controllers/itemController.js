@@ -88,7 +88,7 @@ export async function getPublicOverview(req, res, next) {
     ]);
     res.json({
       success: true,
-      stats: { totalReports, lostItems, foundItems, successfullyReunited },
+      stats: { totalReports, lostItems, foundItems, resolvedReports: successfullyReunited },
       categories: categoryCounts.filter(entry => entry._id).map(entry => ({ name: entry._id, count: entry.count })),
       recentItems
     });
