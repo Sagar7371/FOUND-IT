@@ -117,9 +117,9 @@ export async function assistantReply(req,res,next){
   const q=message.toLowerCase();
   let answer="";
   let suggestionsEnabled=true;
-  const greeting=/^(hi|hello|hey|hii+|namaste|namaskar|good morning|good afternoon|good evening|greetings|kaise ho|kya haal)(\\s|[!.?,]|$)/i.test(q);
-  const thanks=/\\b(thank you|thanks|thank u|thx|many thanks|shukriya|dhanyavaad|dhanyavad|sukriya)\\b/i.test(q);
-  const unrelated=/^(what is|who is|tell me about|explain|define|solve|write|translate|weather|news|cricket|football|math|physics|chemistry)\\b/i.test(q);
+  const greeting=/^(hi|hello|hey|hii+|namaste|namaskar|good morning|good afternoon|good evening|greetings|kaise ho|kya haal)(\s|[!.?,]|$)/i.test(q);
+  const thanks=/\b(thank you|thanks|thank u|thx|many thanks|shukriya|dhanyavaad|dhanyavad|sukriya)\b/i.test(q);
+  const unrelated=/^(what is|who is|tell me about|explain|define|solve|write|translate|weather|news|cricket|football|math|physics|chemistry)\b/i.test(q);
   if(greeting){
    answer="Namaste! 🙏 FindIt Assistant mein aapka swagat hai. Main aapki lost/found item report karne, items search karne, saved reports, messaging aur safe handover mein help kar sakta hoon. Bataiye, aapko kis cheez mein help chahiye?";
    suggestionsEnabled=false;
