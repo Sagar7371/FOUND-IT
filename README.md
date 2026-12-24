@@ -49,3 +49,13 @@ See `server/.env.example` and `client/.env.example`. Never commit real secrets o
 - Health endpoint at `/api/health`
 
 Lost/found item CRUD, image uploads, search, and matching are planned next. Matching will use a custom deterministic algorithm; no paid AI API is required.
+
+
+## Advanced user features
+- Protected saved reports and bookmarks (`Bookmark` collection; unique user/report index).
+- Persistent participant-only inbox and messages (`Conversation` and `Message` collections); conversation view refreshes periodically for new messages.
+- Public natural-language search interpretation (`POST /api/user/search/interpret`) with editable filters and real Browse results.
+- FindIt Assistant (`POST /api/user/assistant`) uses a grounded built-in help fallback. Optionally configure `OPENAI_API_KEY`, `OPENAI_MODEL`, and `OPENAI_BASE_URL` in the backend environment to use a server-side OpenAI-compatible chat-completions provider. Never put these variables in Vercel `VITE_*` settings.
+- Protected user dashboard summary (`GET /api/user/dashboard`) includes real report, saved and unread-message counts.
+
+New backend environment variables are optional. Without an AI provider key, the assistant continues to answer supported platform-help topics using the built-in grounded response flow.
