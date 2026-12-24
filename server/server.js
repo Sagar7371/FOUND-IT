@@ -46,6 +46,14 @@ app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
 app.use("/uploads", express.static("uploads", { maxAge: "7d", immutable: true }));
 
+const locationLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many location searches. Please wait a moment." }
+});
+
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 20,
@@ -57,7 +65,7 @@ const authLimiter = rateLimit({
 app.get("/api/health", (req, res) => res.json({ success: true, message: "FindIt API is running." }));
 app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/items", itemRoutes);
-app.use("/api/locations", locationRoutes);
+app.use("/api/locations", locationLimiter, locationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use(notFound);
 app.use(errorHandler);
