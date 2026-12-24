@@ -52,7 +52,7 @@ app.use("/uploads", express.static(uploadDir, { maxAge: "7d", immutable: true })
 
 const locationLimiter = rateLimit({
   windowMs: 60 * 1000,
-  limit: 20,
+  limit: 60,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { success: false, message: "Too many location searches. Please wait a moment." }
