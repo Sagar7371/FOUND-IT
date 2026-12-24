@@ -11,6 +11,7 @@ import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import itemRoutes from "./routes/itemRoutes.js";
 import locationRoutes from "./routes/locationRoutes.js";
+import userFeatureRoutes from "./routes/userFeatureRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -71,6 +72,7 @@ app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/items", itemRoutes);
 app.use("/api/locations", locationLimiter, locationRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/user", userFeatureRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
