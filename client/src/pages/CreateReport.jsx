@@ -3,6 +3,7 @@ import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, UploadCloud, ShieldCheck } from "lucide-react";
 import api from "../services/api";
 import LocationAutocomplete from "../components/LocationAutocomplete";
+import DatePicker from "../components/DatePicker";
 
 const categories = ["Electronics", "Bags & Wallets", "Documents", "Keys", "Clothing", "Jewellery", "Accessories", "Pets", "Books & Stationery", "Other"];
 const today = new Date().toISOString().slice(0, 10);
@@ -66,7 +67,7 @@ export default function CreateReport() {
       <div className="form-section-title"><span>02</span><div><b>When and where</b><small>Select a suggested place to enable nearby search. You can still enter a plain-text location.</small></div></div>
       <div className="report-fields">
         <div className="field-wide"><label>Location *</label><LocationAutocomplete value={form.location} onChange={value=>setForm(current=>({...current,location:value}))} onSelect={chooseLocation} placeholder="Search city, area, college, station or landmark"/></div>
-        <label>Date {type === "lost" ? "lost" : "found"} *<input type="date" name="eventDate" value={form.eventDate} onChange={update} max={today} required/></label>
+        <div><DatePicker label={`Date ${type === "lost" ? "lost" : "found"} *`} value={form.eventDate} max={today} onChange={value=>setForm(current=>({...current,eventDate:value}))}/></div>
       </div>
       {selectedLocation && <p className="location-selected-note"><ShieldCheck size={15}/> Location coordinates saved for nearby search.</p>}
       <div className="form-section-title"><span>03</span><div><b>Add a photo</b><small>Optional. Upload one clear image, up to 5 MB.</small></div></div>
