@@ -4,6 +4,8 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
@@ -13,6 +15,8 @@ import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const serverDir = path.dirname(fileURLToPath(import.meta.url));
+const uploadDir = path.join(serverDir, "uploads");
 const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
@@ -44,7 +48,7 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
-app.use("/uploads", express.static("uploads", { maxAge: "7d", immutable: true }));
+app.use("/uploads", express.static(uploadDir, { maxAge: "7d", immutable: true }));
 
 const locationLimiter = rateLimit({
   windowMs: 60 * 1000,
