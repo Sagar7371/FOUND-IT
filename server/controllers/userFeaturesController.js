@@ -3,6 +3,7 @@ import Item from "../models/Item.js";
 import Bookmark from "../models/Bookmark.js";
 import Conversation from "../models/Conversation.js";
 import Message from "../models/Message.js";
+import { generateFindItAnswer } from "../services/assistantProvider.js";
 
 const id = value => new mongoose.Types.ObjectId(value);
 const isParticipant = (conversation, userId) => conversation.participants.some(p => String(p?._id || p) === String(userId));
@@ -121,6 +122,8 @@ export async function assistantReply(req,res,next){
   else if(/status|resolved|close/.test(q))answer="You can update the status of your own report from My Dashboard. Mark it resolved when the item is no longer being searched for or has been returned.";
   else answer="I can help with reporting lost or found items, searching real reports, categories and location filters, saved reports, messaging and safe handovers. What would you like to do?";
   const recent=await Item.find({status:"open"}).select("title type category location createdAt").sort({createdAt:-1}).limit(3).lean();
+  const aiAnswer=await generateFindItAnswer({message,recentReports:recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location}))});
+  if(aiAnswer)answer=aiAnswer;
   res.json({success:true,answer,suggestions:recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location}))});
  }catch(e){next(e);}
 }
