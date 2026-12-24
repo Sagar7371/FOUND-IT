@@ -177,7 +177,7 @@ export async function listItems(req, res, next) {
 export async function getItem(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ success: false, message: "Item not found." });
-    const item = await Item.findById(req.params.id).select("-contactPhone -identifyingDetails").populate("owner", "name");
+    const item = await Item.findById(req.params.id).select("-contactPhone -identifyingDetails").populate("owner", "name avatar createdAt");
     if (!item) return res.status(404).json({ success: false, message: "Item not found." });
     res.json({ success: true, item });
   } catch (error) { next(error); }
