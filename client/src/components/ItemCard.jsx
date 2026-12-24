@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { MapPin, CalendarDays, Image as ImageIcon, LockKeyhole, ArrowUpRight } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { MapPin, CalendarDays, Image as ImageIcon, LockKeyhole, ArrowUpRight, MessageCircle, LoaderCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import api from "../services/api";
 import BookmarkButton from "./BookmarkButton";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
@@ -16,6 +17,9 @@ function resolveImageUrl(path) {
 
 export default function ItemCard({ item, actions }) {
   const { user } = useAuth();
+  const navigate=useNavigate();
+  const [messaging,setMessaging]=useState(false);
+  const [messageError,setMessageError]=useState("");
   const [showAuthPrompt, setShowAuthPrompt] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const image = resolveImageUrl(item.imageUrl);
@@ -23,6 +27,14 @@ export default function ItemCard({ item, actions }) {
   const eventDate = item.eventDate && !Number.isNaN(new Date(item.eventDate).getTime())
     ? new Date(item.eventDate).toLocaleDateString()
     : "Date not provided";
+
+  async function startMessage(){
+    if(!user){navigate("/login",{state:{from:detailsPath}});return;}
+    setMessaging(true);setMessageError("");
+    try{const {data}=await api.post(`/user/conversations/item/${item._id}`);navigate(`/messages/${data.conversationId}`);}
+    catch(e){setMessageError(e.response?.data?.message||"Could not open messages.");}
+    finally{setMessaging(false);}
+  }
 
   function openItem(event) {
     if (!user) {
@@ -49,7 +61,7 @@ export default function ItemCard({ item, actions }) {
         </div>
         {Number.isFinite(item.distanceKm) && <div className="item-card-distance"><MapPin size={13}/>{item.distanceKm.toFixed(2)} km away</div>}
         <div className="item-card-actions">
-          <Link to={detailsPath} onClick={openItem} className="item-view-details">View details <ArrowUpRight size={15}/></Link><BookmarkButton itemId={item._id} compact/>
+          <Link to={detailsPath} onClick={openItem} className="item-view-details">View details <ArrowUpRight size={15}/></Link>{item.type==="found"&&item.status==="open"&&String(item.owner?._id||item.owner)!==String(user?.id||user?._id)&&<button type="button" className="item-message-action" onClick={startMessage} disabled={messaging}>{messaging?<LoaderCircle size={15} className="findit-spin"/>:<MessageCircle size={15}/>} Message</button>}<BookmarkButton itemId={item._id} compact/>
           {actions}
         </div>
       </div>
