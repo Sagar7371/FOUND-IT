@@ -5,7 +5,7 @@ import Conversation from "../models/Conversation.js";
 import Message from "../models/Message.js";
 
 const id = value => new mongoose.Types.ObjectId(value);
-const isParticipant = (conversation, userId) => conversation.participants.some(p => String(p) === String(userId));
+const isParticipant = (conversation, userId) => conversation.participants.some(p => String(p?._id || p) === String(userId));
 const safeItem = query => query.select("-contactPhone -identifyingDetails").populate("owner", "name");
 
 export async function dashboardSummary(req,res,next){
