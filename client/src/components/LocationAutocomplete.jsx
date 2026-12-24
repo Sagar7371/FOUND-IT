@@ -9,6 +9,7 @@ export default function LocationAutocomplete({ value, onChange, onSelect, placeh
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
   const requestId = useRef(0);
+  const rootRef = useRef(null);
 
   useEffect(() => {
     const query = String(value || "").trim();
@@ -65,7 +66,7 @@ export default function LocationAutocomplete({ value, onChange, onSelect, placeh
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   }
 
-  return <div className="location-autocomplete">
+  return <div className="location-autocomplete" ref={rootRef}>
     <div className="location-input-wrap">
       <MapPin size={18} aria-hidden="true"/>
       <input value={value} onChange={event => { onChange(event.target.value); onSelect?.(null); setOpen(true); }} onFocus={() => suggestions.length && setOpen(true)} placeholder={placeholder} autoComplete="off" aria-label="Search location"/>
