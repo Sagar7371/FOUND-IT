@@ -758,3 +758,9 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
  .findit-calendar-popover { position:fixed; left:50%; top:auto; bottom:16px; transform:translateX(-50%); width:min(340px,calc(100vw - 28px)); }
  .findit-calendar-day { font-size:13px; }
 }
+
+/* Keep desktop calendar popovers inside the right edge of the filter grid. */
+.findit-calendar-popover { left:auto; right:0; }
+@media(max-width:480px) {
+  .findit-calendar-popover { left:50%; right:auto; }
+}
