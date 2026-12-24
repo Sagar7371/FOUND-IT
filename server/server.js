@@ -8,6 +8,7 @@ import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import itemRoutes from "./routes/itemRoutes.js";
+import locationRoutes from "./routes/locationRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -56,6 +57,7 @@ const authLimiter = rateLimit({
 app.get("/api/health", (req, res) => res.json({ success: true, message: "FindIt API is running." }));
 app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/items", itemRoutes);
+app.use("/api/locations", locationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use(notFound);
 app.use(errorHandler);
