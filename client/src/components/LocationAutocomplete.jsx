@@ -9,6 +9,7 @@ export default function LocationAutocomplete({ value, onChange, onSelect, placeh
   const [error,setError]=useState("");
   const [open,setOpen]=useState(false);
   const [active,setActive]=useState(0);
+  const [retryCount,setRetryCount]=useState(0);
   const requestId=useRef(0);
   const rootRef=useRef(null);
   const selectedLabel=useRef("");
@@ -31,7 +32,7 @@ export default function LocationAutocomplete({ value, onChange, onSelect, placeh
       }finally{if(requestId.current===id)setLoading(false);}
     },450);
     return()=>{clearTimeout(timer);controller.abort();};
-  },[value]);
+  },[value,retryCount]);
 
   useEffect(()=>{
     const outside=event=>{if(rootRef.current&&!rootRef.current.contains(event.target))setOpen(false);};
@@ -74,7 +75,7 @@ export default function LocationAutocomplete({ value, onChange, onSelect, placeh
     </div>
     {open&&(suggestions.length>0||error||(!loading&&value.trim().length>=3))&&<div className="location-suggestions" id="location-suggestion-list" role="listbox">
       {loading&&<div className="location-suggestion-status"><LoaderCircle size={15} className="location-spinner"/> Searching locations…</div>}
-      {!loading&&error&&<div className="location-suggestion-status error">{error}<button type="button" onClick={()=>{setError("");setSuggestions([]);onChange(value+" ");onChange(value);}}> <RotateCw size={13}/> Retry</button></div>}
+      {!loading&&error&&<div className="location-suggestion-status error">{error}<button type="button" onClick={()=>{setError("");setSuggestions([]);setRetryCount(count=>count+1);}}> <RotateCw size={13}/> Retry</button></div>}
       {!loading&&!error&&suggestions.length===0&&<div className="location-suggestion-status">No locations found. Try a nearby city or landmark.</div>}
       {suggestions.map((place,index)=><button type="button" role="option" aria-selected={active===index} className={active===index?"active":""} key={`${place.latitude}-${place.longitude}-${index}`} onMouseEnter={()=>setActive(index)} onClick={()=>choose(place)}><MapPin size={15}/><span>{place.label}</span></button>)}
     </div>}
