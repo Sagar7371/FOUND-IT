@@ -114,19 +114,37 @@ export async function assistantReply(req,res,next){
  try{
   const message=typeof req.body.message==="string"?req.body.message.trim().slice(0,1000):"";
   if(message.length<2)return res.status(400).json({success:false,message:"Please enter a question."});
-  const q=message.toLowerCase();let answer="";let suggestionsEnabled=true;
-  if(/^(hi|hello|hey|good morning|good afternoon|good evening|greetings)(\\s|[!.?,]|$)/i.test(q)){answer="Hello! Welcome to FindIt. How can I help you today? You can ask me about lost and found reports, searching, saved items or messaging.";suggestionsEnabled=false;}
-  else if(/\\b(thank you|thanks|thank u|thx|many thanks)\\b/i.test(q)){answer="You’re very welcome! I’m happy to help. Let me know if you need anything else with FindIt.";suggestionsEnabled=false;}
-  else if(/(report|post|create).*(lost|found)|(lost|found).*(report|item)/.test(q))answer="To publish a report, sign in, choose Report Lost or Report Found, then add a clear title, category, description, event date and location. Add a photo if available. Your report is saved to your account and can be managed from My Dashboard.";
-  else if(/claim|prove|owner|ownership|handover/.test(q))answer="For a safe handover, ask the claimant to describe a non-public identifying detail that only the true owner would know. Meet in a public, well-lit place, bring someone you trust when possible, and do not publish serial numbers, passwords, full ID details or private contact information in a public report.";
-  else if(/search|filter|category|near|location/.test(q))answer="Open Browse to search reports by keywords, Lost/Found type, category, date and location. For distance-based results, select a suggested location so FindIt can use its verified coordinates, then choose a radius. You can adjust filters before applying them.";
-  else if(/message|contact|chat|inbox/.test(q))answer="Open an available report and choose Message Reporter. You can then continue in your protected inbox. FindIt does not display private phone numbers or email addresses publicly.";
-  else if(/saved|bookmark/.test(q))answer="Use the bookmark control on a report card or report details page to save it. Your Saved Items are private to your account and available from your dashboard.";
-  else if(/status|resolved|close/.test(q))answer="You can update the status of your own report from My Dashboard. Mark it resolved when the item is no longer being searched for or has been returned.";
-  else {answer="Sorry, I couldn’t find a matching answer. I can help with FindIt features such as reporting lost or found items, searching reports, saved items, messaging and safe handovers. Please ask me about one of these topics.";suggestionsEnabled=false;}
-  const recent=await Item.find({status:"open"}).select("title type category location createdAt").sort({createdAt:-1}).limit(3).lean();
+  const q=message.toLowerCase();
+  let answer="";
+  let suggestionsEnabled=true;
+  const greeting=/^(hi|hello|hey|hii+|namaste|namaskar|good morning|good afternoon|good evening|greetings|kaise ho|kya haal)(\\s|[!.?,]|$)/i.test(q);
+  const thanks=/\\b(thank you|thanks|thank u|thx|many thanks|shukriya|dhanyavaad|dhanyavad|sukriya)\\b/i.test(q);
+  const unrelated=/^(what is|who is|tell me about|explain|define|solve|write|translate|weather|news|cricket|football|math|physics|chemistry)\\b/i.test(q);
+  if(greeting){
+   answer="Namaste! 🙏 FindIt Assistant mein aapka swagat hai. Main aapki lost/found item report karne, items search karne, saved reports, messaging aur safe handover mein help kar sakta hoon. Bataiye, aapko kis cheez mein help chahiye?";
+   suggestionsEnabled=false;
+  }else if(thanks){
+   answer="Aapka bahut-bahut swagat hai! 😊 FindIt use karne mein aur koi help chahiye ho to bina jhijhak poochhiye.";
+   suggestionsEnabled=false;
+  }else if(/(report|post|create|add|banana|banao|darj|likhna|lost|gum|khoya|found|mila|milaa)/.test(q)){
+   answer="Bilkul! Report banane ke liye pehle FindIt mein login karein. Dashboard ya Browse page par **Report Lost** ya **Report Found** choose karein. Phir item ka title, category, description, date aur location bharein. Photo ho to upload karein aur submit kar dein. Aap apni report Dashboard ke **My Reports** section mein manage kar sakte hain.";
+  }else if(/(claim|prove|owner|ownership|handover|asli malik|maalik|sau[p]?na|wapas kar)/.test(q)){
+   answer="Safe handover ke liye claimant se item ki koi aisi identifying detail poochhein jo public report mein share nahi ki gayi ho. Hamesha public aur well-lit jagah par milen. Kisi trusted person ko saath le ja sakte hain. Password, ID details, serial number ya private contact details public post mein share na karein.";
+  }else if(/(search|find|filter|category|near|location|kahan|dhundh|dhoondh|aas paas|paas|browse)/.test(q)){
+   answer="Item search karne ke liye **Browse** open karein. Wahan keyword, Lost/Found type, category, date aur location ke filters milenge. Distance ke hisaab se search karne ke liye location suggestions mein se ek select karein, phir radius choose karein. Filters edit karke search apply kar sakte hain.";
+  }else if(/(message|contact|chat|inbox|baat|sampark)/.test(q)){
+   answer="Kisi report ke owner se baat karne ke liye item details open karein aur **Message Reporter** par click karein. Aapki conversation private Inbox mein rahegi. FindIt public page par phone number ya email expose nahi karta.";
+  }else if(/(saved|bookmark|save|favorite|favourite|pasand)/.test(q)){
+   answer="Koi report save karne ke liye item card ya details page par bookmark icon click karein. Aapke saved reports private rahenge aur Dashboard ke **Saved Items** section mein milenge.";
+  }else if(/(status|resolved|close|complete|mil gaya|mil gya|return|wapas)/.test(q)){
+   answer="Apni report ka status Dashboard ke **My Reports** section se update kar sakte hain. Item mil jaaye ya matter solve ho jaaye to report ko **Resolved** mark karein.";
+  }else{
+   answer="Sorry, mujhe is baat ka FindIt se related sahi jawab nahi mila. 🙏 Main lost/found report banana, items search karna, category/location filters, saved reports, messaging aur safe handover mein help kar sakta hoon. Aap inmein se kisi topic par poochhein.";
+   suggestionsEnabled=false;
+  }
+  const recent=suggestionsEnabled?await Item.find({status:"open"}).select("title type category location createdAt").sort({createdAt:-1}).limit(3).lean():[];
   const aiAnswer=suggestionsEnabled?await generateFindItAnswer({message,recentReports:recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location}))}):null;
   if(aiAnswer)answer=aiAnswer;
-  res.json({success:true,answer,suggestions:suggestionsEnabled?recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location})):[]});
+  res.json({success:true,answer,suggestions:recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location}))});
  }catch(e){next(e);}
 }
