@@ -529,3 +529,8 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
  .location-input-wrap input { min-height:28px; }
  .location-current-btn { margin-left:auto; }
 }
+
+.location-pagination { display:flex; align-items:center; justify-content:center; gap:14px; padding:24px 0 12px; color:#66758d; font-size:12px; font-weight:700; }
+.location-pagination button { min-height:36px; padding:0 14px; border:1px solid #dce5f3; border-radius:9px; background:#fff; color:#285dc4; font-size:12px; font-weight:750; }
+.location-pagination button:hover:not(:disabled) { background:#eff5ff; border-color:#b9cef7; }
+.location-pagination button:disabled { opacity:.45; cursor:not-allowed; }
