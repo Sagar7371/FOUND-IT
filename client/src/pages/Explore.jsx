@@ -52,11 +52,16 @@ export default function Explore() {
 
   useEffect(() => { loadItems(); }, [filters.type, filters.category, filters.sort, page]);
   function updateFilter(key, value) { setFilters(current => ({ ...current, [key]: value })); }
+  function submitSearch(event) {
+    event.preventDefault();
+    if (page !== 1) setPage(1);
+    else loadItems();
+  }
 
   return <main className="dashboard-page section-wrap">
     {showAuthPrompt && <div className="auth-prompt-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowAuthPrompt(false); }}><section className="auth-prompt-modal" role="dialog" aria-modal="true" aria-labelledby="explore-auth-prompt-title"><button type="button" className="auth-prompt-close" aria-label="Close" onClick={() => setShowAuthPrompt(false)}>×</button><span className="auth-prompt-icon"><LockKeyhole size={27}/></span><h2 id="explore-auth-prompt-title">Join FindIt to create a report</h2><p>Create a free account or log in to report a lost or found item and manage your submissions.</p><div className="auth-prompt-actions"><Link to="/login" state={{ from: "/dashboard/create-report" }} className="auth-prompt-login" onClick={() => setShowAuthPrompt(false)}>Log in</Link><Link to="/register" state={{ from: "/dashboard/create-report" }} className="auth-prompt-register" onClick={() => setShowAuthPrompt(false)}>Create account</Link></div><button type="button" className="auth-prompt-dismiss" onClick={() => setShowAuthPrompt(false)}>Maybe later</button></section></div>}
     <div className="explore-page-heading"><div><div className="eyebrow">COMMUNITY LISTINGS</div><h1>Explore lost & found items</h1><p className="muted">Find reports by keyword, category, date and nearby location.</p></div><div className="explore-report-actions"><Link className="btn btn-secondary" to="/dashboard/create-report?type=lost" onClick={handleCreateReport}><PlusCircle size={16}/> Report Lost</Link><Link className="btn btn-primary" to="/dashboard/create-report?type=found" onClick={handleCreateReport}><PlusCircle size={16}/> Report Found</Link></div></div>
-    <form className="explore-toolbar location-search-toolbar" onSubmit={loadItems}>
+    <form className="explore-toolbar location-search-toolbar" onSubmit={submitSearch}>
       <label className="search-field"><Search size={18}/><input value={filters.q} onChange={event=>updateFilter("q",event.target.value)} placeholder="Search item, keyword or description"/></label>
       <div className="location-search-block"><LocationAutocomplete value={filters.location} onChange={value=>updateFilter("location",value)} onSelect={setSelectedLocation} placeholder="City, locality, college or landmark"/></div>
       <label className="filter-select-label"><span>Report type</span><select className="filter-input" value={filters.type} onChange={event=>updateFilter("type",event.target.value)}><option value="all">Lost & Found</option><option value="lost">Lost items</option><option value="found">Found items</option></select></label>
