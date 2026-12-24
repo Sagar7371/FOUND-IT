@@ -4,7 +4,8 @@ import { protect } from "../middleware/authMiddleware.js";
 import { uploadItemImage } from "../middleware/uploadMiddleware.js";
 
 const router = Router();
-router.get("/categories", listCategories);\nrouter.get("/", listItems);
+router.get("/categories", listCategories);
+router.get("/", listItems);
 router.get("/mine", protect, listMyItems);
 router.post("/", protect, uploadItemImage, createItem);
 router.get("/:id", getItem);
