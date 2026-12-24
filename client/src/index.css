@@ -1103,3 +1103,55 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 .findit-dashboard-tabs button:hover{border-color:#a99aed;color:#5c43c5}
 .findit-dashboard-tabs button.active{background:#eeeaff;border-color:#a99aed;color:#593dc9}
 .findit-dashboard-tabs button:focus-visible,.findit-bookmark:focus-visible,.findit-assistant-launch:focus-visible{outline:3px solid #3987ff;outline-offset:3px}
+
+
+/* Dashboard readability and polished interaction states */
+.dashboard-page{padding-top:clamp(24px,4vw,46px);padding-bottom:48px}
+.dashboard-heading{align-items:flex-start;gap:24px;margin:0 0 30px;padding:8px 0 4px}
+.dashboard-heading>div{min-width:0;flex:1}
+.dashboard-welcome-title{display:block;margin:0 0 12px!important;padding:0 0 2px;font-size:clamp(30px,4.2vw,48px)!important;line-height:1.22!important;letter-spacing:-.035em;overflow:visible;overflow-wrap:anywhere}
+.dashboard-heading .muted{font-size:clamp(15px,1.8vw,19px);line-height:1.6;font-weight:500;color:#64748b}
+.dashboard-heading>.btn{flex-shrink:0;margin-top:8px}
+.stat-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.stat-card:hover{transform:translateY(-4px);border-color:#c9c0fa;box-shadow:0 14px 34px rgba(54,75,130,.10)}
+.stat-label{font-weight:650!important;color:#53627b!important}
+.stat-card small{font-size:13px;font-weight:600;color:#64748b!important;line-height:1.5}
+.stat-card small a{font-weight:750;color:#5540bd}
+.dashboard-feature-links .btn,.action-tile,.findit-dashboard-tabs button{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.dashboard-feature-links .btn:hover,.action-tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(54,75,130,.11)}
+.findit-assistant-message{font-size:15px;line-height:1.65;font-weight:550;color:#26344b;box-shadow:0 3px 12px rgba(24,36,62,.045);transition:transform .18s ease,box-shadow .18s ease}
+.findit-assistant-message:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(24,36,62,.08)}
+.findit-assistant-message.assistant{font-weight:550}
+.findit-assistant-message.user{font-weight:650}
+.findit-assistant-message small,.findit-assistant-suggestions small{font-size:13px;font-weight:600;line-height:1.5}
+.findit-assistant-suggestions> b,.findit-assistant-suggestions b{font-size:14px;font-weight:800;color:#293752}
+.findit-assistant-panel header b{font-weight:800;letter-spacing:.01em}
+.findit-assistant-panel header small{font-size:13px;font-weight:600;color:#d9d5f6}
+.findit-assistant-panel form input{font-size:15px;font-weight:550}
+.findit-assistant-panel form button,.findit-assistant-launch{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.findit-assistant-panel form button:hover:not(:disabled),.findit-assistant-launch:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 8px 20px rgba(91,65,210,.25)}
+.findit-assistant-disclaimer{font-size:12px;font-weight:550;line-height:1.5}
+.findit-assistant-error{font-size:14px;font-weight:650;line-height:1.55}
+.findit-inbox-row{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.findit-inbox-row:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(54,75,130,.09)}
+.findit-unread{font-size:13px;font-weight:850;box-shadow:0 3px 10px rgba(112,71,235,.2)}
+.findit-chat-messages article p{font-size:15px;font-weight:550;line-height:1.65}
+.findit-chat-messages article small{font-size:12px;font-weight:650;color:#586780}
+.findit-chat-window>header b{font-size:16px;font-weight:800}
+.findit-chat-window>header small{font-size:13px;font-weight:600}
+.findit-chat-window>form input{font-size:15px;font-weight:550}
+.findit-dashboard-tabs button{font-weight:750}
+.findit-dashboard-tabs button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(91,65,210,.10)}
+@media(max-width:640px){
+ .dashboard-page{padding-top:24px}
+ .dashboard-heading{display:flex;flex-direction:column;gap:14px;margin-bottom:22px;padding-top:8px}
+ .dashboard-welcome-title{font-size:clamp(27px,8vw,36px)!important;line-height:1.24!important;margin-bottom:9px!important}
+ .dashboard-heading .muted{font-size:15px;line-height:1.55}
+ .dashboard-heading>.btn{align-self:flex-start;margin-top:0}
+ .stat-card small{font-size:11px;line-height:1.45}
+ .findit-assistant-message{font-size:14px;line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){
+ .stat-card,.dashboard-feature-links .btn,.action-tile,.findit-dashboard-tabs button,.findit-assistant-message,.findit-assistant-panel form button,.findit-assistant-launch,.findit-inbox-row{transition:none}
+ .stat-card:hover,.dashboard-feature-links .btn:hover,.action-tile:hover,.findit-dashboard-tabs button:hover,.findit-assistant-message:hover,.findit-assistant-panel form button:hover,.findit-assistant-launch:hover,.findit-inbox-row:hover{transform:none}
+}
