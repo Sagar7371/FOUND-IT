@@ -999,3 +999,39 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 @media(prefers-reduced-motion:reduce) {
  .aurora-home *, .aurora-home *:before, .aurora-home *:after { scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important; }
 }
+
+/* Premium one-time-per-app-mount FindIt welcome splash */
+.findit-splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 18% 85%,#7047eb38 0%,transparent 42%),radial-gradient(ellipse at 85% 18%,#3987ff35 0%,transparent 39%),linear-gradient(135deg,#10132c 0%,#17163d 52%,#101b3b 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s cubic-bezier(.22,.7,.25,1),visibility .55s}
+.findit-splash:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 15%,#ffffff06 48%,transparent 75%);transform:translateX(-100%);animation:findit-splash-sheen 2.4s ease-in-out .2s both}
+.findit-splash-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.findit-splash-grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#aebdff18 1px,transparent 1px),linear-gradient(90deg,#aebdff18 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)}
+.findit-splash-glow{position:absolute;border-radius:50%;filter:blur(5px);pointer-events:none}
+.findit-splash-glow-one{width:min(65vw,620px);aspect-ratio:1;left:-23%;bottom:-52%;background:radial-gradient(circle,#7047eb35,transparent 68%);animation:findit-splash-glow 5s ease-in-out infinite alternate}
+.findit-splash-glow-two{width:min(58vw,540px);aspect-ratio:1;right:-22%;top:-48%;background:radial-gradient(circle,#3987ff30,transparent 68%);animation:findit-splash-glow 6s ease-in-out .5s infinite alternate-reverse}
+.findit-splash-content{position:relative;z-index:1;width:min(560px,calc(100% - 40px));display:flex;flex-direction:column;align-items:center;text-align:center;animation:findit-splash-content-in .7s cubic-bezier(.2,.8,.2,1) both}
+.findit-splash-logo-wrap{width:104px;height:104px;display:grid;place-items:center;margin-bottom:19px;animation:findit-splash-logo-in .8s cubic-bezier(.18,.89,.32,1.28) both,findit-splash-float 3.2s ease-in-out .8s infinite}
+.findit-splash-logo{width:88px;height:88px;position:relative;display:grid;place-items:center;border:1px solid #ffffff65;border-radius:27px;color:#fff;background:linear-gradient(145deg,#8a68ff 0%,#7047eb 46%,#3987ff 100%);box-shadow:0 0 0 9px #8b72ff13,0 0 45px #7047eb78,inset 0 1px #ffffff65}
+.findit-splash-spark{position:absolute;right:8px;top:8px;color:#d9e7ff;filter:drop-shadow(0 0 8px #fff)}
+.findit-splash-brand{display:flex;overflow:hidden;font-size:clamp(43px,8vw,59px);font-weight:850;letter-spacing:-3.4px;line-height:1.05;animation:findit-splash-text-in .75s .25s both}
+.findit-splash-brand-accent{color:transparent;background:linear-gradient(100deg,#b9a7ff,#73baff);background-clip:text;-webkit-background-clip:text}
+.findit-splash-powered{margin:13px 0 0;color:#aeb9e5;font-size:10px;font-weight:800;letter-spacing:3.1px;animation:findit-splash-fade-up .6s .55s both}
+.findit-splash-divider{width:76px;height:1px;margin:23px 0 20px;background:#ffffff25;overflow:hidden}
+.findit-splash-divider span{display:block;width:100%;height:100%;background:linear-gradient(90deg,transparent,#9b8aff,#73baff,transparent);transform:translateX(-100%);animation:findit-splash-line .9s .7s ease forwards}
+.findit-splash-content h1{margin:0;color:#fff;font-size:clamp(20px,4vw,27px);font-weight:650;letter-spacing:-.65px;line-height:1.42;animation:findit-splash-fade-up .65s .8s both}
+.findit-splash-content h1 span{color:#c3b6ff}
+.findit-splash-progress{width:164px;height:3px;margin-top:29px;border-radius:9px;background:#ffffff20;overflow:hidden;animation:findit-splash-fade-up .5s .95s both}
+.findit-splash-progress span{display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,#7047eb,#8b80ff,#3987ff);box-shadow:0 0 13px #7f74ff;animation:findit-splash-progress 1.85s cubic-bezier(.45,0,.3,1) .65s forwards}
+.findit-splash-support{margin:14px 0 0;color:#aeb8d5;font-size:12px;letter-spacing:.15px;animation:findit-splash-fade-up .55s 1.05s both}
+.findit-splash-footnote{position:absolute;bottom:27px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:9px;color:#7582ae;font-size:9px;font-weight:800;letter-spacing:2px;animation:findit-splash-fade-up .6s 1.1s both}
+.findit-splash-footnote span{width:6px;height:6px;border-radius:50%;background:#7e79ff;box-shadow:0 0 10px #8c82ff}
+@keyframes findit-splash-content-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes findit-splash-logo-in{0%{opacity:0;transform:scale(.45) rotate(-12deg)}75%{opacity:1;transform:scale(1.07) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes findit-splash-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes findit-splash-text-in{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(8px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}}
+@keyframes findit-splash-fade-up{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes findit-splash-line{to{transform:translateX(100%)}}
+@keyframes findit-splash-progress{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes findit-splash-sheen{0%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@keyframes findit-splash-glow{from{transform:scale(.92);opacity:.65}to{transform:scale(1.08);opacity:1}}
+@media(max-width:600px){.findit-splash-logo-wrap{width:90px;height:90px;margin-bottom:17px}.findit-splash-logo{width:76px;height:76px;border-radius:23px}.findit-splash-powered{font-size:9px;letter-spacing:2.5px}.findit-splash-content h1{font-size:21px}.findit-splash-support{font-size:11px}.findit-splash-footnote{bottom:21px;font-size:8px;letter-spacing:1.6px}}
+@media(prefers-reduced-motion:reduce){.findit-splash,.findit-splash *{animation:none!important;transition:none!important}.findit-splash-content{opacity:1;transform:none}.findit-splash-logo-wrap{opacity:1;transform:none}.findit-splash-brand,.findit-splash-powered,.findit-splash-content h1,.findit-splash-progress,.findit-splash-support,.findit-splash-footnote{opacity:1;clip-path:none;transform:none}.findit-splash-progress span{transform:translateX(0)}}
