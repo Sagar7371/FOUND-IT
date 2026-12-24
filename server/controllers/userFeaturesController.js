@@ -114,17 +114,19 @@ export async function assistantReply(req,res,next){
  try{
   const message=typeof req.body.message==="string"?req.body.message.trim().slice(0,1000):"";
   if(message.length<2)return res.status(400).json({success:false,message:"Please enter a question."});
-  const q=message.toLowerCase();let answer="";
-  if(/(report|post|create).*(lost|found)|(lost|found).*(report|item)/.test(q))answer="To publish a report, sign in, choose Report Lost or Report Found, then add a clear title, category, description, event date and location. Add a photo if available. Your report is saved to your account and can be managed from My Dashboard.";
+  const q=message.toLowerCase();let answer="";let suggestionsEnabled=true;
+  if(/^(hi|hello|hey|good morning|good afternoon|good evening|greetings)(\\s|[!.?,]|$)/i.test(q)){answer="Hello! Welcome to FindIt. How can I help you today? You can ask me about lost and found reports, searching, saved items or messaging.";suggestionsEnabled=false;}
+  else if(/\\b(thank you|thanks|thank u|thx|many thanks)\\b/i.test(q)){answer="You’re very welcome! I’m happy to help. Let me know if you need anything else with FindIt.";suggestionsEnabled=false;}
+  else if(/(report|post|create).*(lost|found)|(lost|found).*(report|item)/.test(q))answer="To publish a report, sign in, choose Report Lost or Report Found, then add a clear title, category, description, event date and location. Add a photo if available. Your report is saved to your account and can be managed from My Dashboard.";
   else if(/claim|prove|owner|ownership|handover/.test(q))answer="For a safe handover, ask the claimant to describe a non-public identifying detail that only the true owner would know. Meet in a public, well-lit place, bring someone you trust when possible, and do not publish serial numbers, passwords, full ID details or private contact information in a public report.";
   else if(/search|filter|category|near|location/.test(q))answer="Open Browse to search reports by keywords, Lost/Found type, category, date and location. For distance-based results, select a suggested location so FindIt can use its verified coordinates, then choose a radius. You can adjust filters before applying them.";
-  else if(/message|contact|chat/.test(q))answer="Open an available report and choose Message Reporter. You can then continue in your protected inbox. FindIt does not display private phone numbers or email addresses publicly.";
+  else if(/message|contact|chat|inbox/.test(q))answer="Open an available report and choose Message Reporter. You can then continue in your protected inbox. FindIt does not display private phone numbers or email addresses publicly.";
   else if(/saved|bookmark/.test(q))answer="Use the bookmark control on a report card or report details page to save it. Your Saved Items are private to your account and available from your dashboard.";
   else if(/status|resolved|close/.test(q))answer="You can update the status of your own report from My Dashboard. Mark it resolved when the item is no longer being searched for or has been returned.";
-  else answer="I can help with reporting lost or found items, searching real reports, categories and location filters, saved reports, messaging and safe handovers. What would you like to do?";
+  else {answer="Sorry, I couldn’t find a matching answer. I can help with FindIt features such as reporting lost or found items, searching reports, saved items, messaging and safe handovers. Please ask me about one of these topics.";suggestionsEnabled=false;}
   const recent=await Item.find({status:"open"}).select("title type category location createdAt").sort({createdAt:-1}).limit(3).lean();
-  const aiAnswer=await generateFindItAnswer({message,recentReports:recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location}))});
+  const aiAnswer=suggestionsEnabled?await generateFindItAnswer({message,recentReports:recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location}))}):null;
   if(aiAnswer)answer=aiAnswer;
-  res.json({success:true,answer,suggestions:recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location}))});
+  res.json({success:true,answer,suggestions:suggestionsEnabled?recent.map(x=>({title:x.title,type:x.type,category:x.category,location:x.location})):[]});
  }catch(e){next(e);}
 }
