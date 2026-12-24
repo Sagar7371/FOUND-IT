@@ -11,12 +11,12 @@ const categories = ["All categories", "Electronics", "Bags & Wallets", "Document
 const radiusOptions = ["1", "5", "10", "25", "50", "100", "any"].map(value => ({ value, label: value === "any" ? "Any distance" : `${value} km` }));
 const typeOptions = [{ value: "all", label: "Lost & Found" }, { value: "lost", label: "Lost items" }, { value: "found", label: "Found items" }];
 const sortOptions = [{ value: "newest", label: "Newest first" }, { value: "oldest", label: "Oldest first" }, { value: "event-date", label: "Event date" }];
-const categoryOptions = categories.map(category => ({ value: category, label: category }));
+
 
 export default function Explore() {
   const { user } = useAuth();
   const [showAuthPrompt, setShowAuthPrompt] = useState(false);
-  const [filters, setFilters] = useState({ q: "", type: "all", category: "All categories", location: "", sort: "newest", radius: "10", dateFrom: "", dateTo: "" });
+  const [availableCategories, setAvailableCategories] = useState(categories.slice(1));\n  const categoryOptions = [{ value: "All categories", label: "All categories" }, ...availableCategories.map(category => ({ value: category, label: category }))];\n  const [filters, setFilters] = useState({ q: "", type: "all", category: "All categories", location: "", sort: "newest", radius: "10", dateFrom: "", dateTo: "" });
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [items, setItems] = useState([]);
   const [pagination, setPagination] = useState(null);
@@ -54,7 +54,7 @@ export default function Explore() {
     } finally { setLoading(false); }
   }
 
-  useEffect(() => { loadItems(); }, [filters.type, filters.category, filters.sort, page]);
+  useEffect(() => {\n    api.get("/items/categories").then(({ data }) => {\n      if (Array.isArray(data.categories) && data.categories.length) setAvailableCategories(data.categories);\n    }).catch(() => {});\n  }, []);\n\n  useEffect(() => { loadItems(); }, [filters.type, filters.category, filters.sort, page]);
   function updateFilter(key, value) { setFilters(current => ({ ...current, [key]: value })); setPage(1); }
   function submitSearch(event) {
     event.preventDefault();
