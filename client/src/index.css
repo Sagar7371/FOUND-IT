@@ -1213,3 +1213,16 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 .findit-inbox-thumb svg{width:22px;height:22px}
 .item-card-actions{align-items:center}
 @media(max-width:520px){.findit-chat-item-preview{width:46px;height:46px;flex-basis:46px}.findit-chat-header{gap:8px}.findit-chat-header>button{padding:7px;font-size:12px}.item-message-action{font-size:12px;padding:8px}}
+
+.findit-poster-profile{display:flex;align-items:center;gap:13px;margin:22px 0;padding:15px;border:1px solid #e4e8f3;border-radius:16px;background:linear-gradient(120deg,#fbfaff,#f5f8ff);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.findit-poster-profile:hover{transform:translateY(-2px);border-color:#c9bcff;box-shadow:0 10px 25px rgba(67,75,140,.09)}
+.findit-poster-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#7047eb,#3987ff);color:white;font-size:22px;font-weight:800;box-shadow:0 4px 12px #7047eb30}
+.findit-poster-avatar img{width:100%;height:100%;object-fit:cover}
+.findit-poster-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.findit-poster-label{font-size:10px;letter-spacing:1.1px;font-weight:850;color:#6c56c8}
+.findit-poster-info strong{font-size:15px;color:#17233d}
+.findit-poster-info small{display:flex;align-items:center;gap:4px;color:#71809a;font-size:12px}
+.findit-poster-badge{font-size:10px;font-weight:750;color:#526b9a;background:#eaf1ff;border-radius:999px;padding:6px 9px;white-space:nowrap}
+.findit-contact-poster{min-height:44px;box-shadow:0 7px 18px rgba(87,68,210,.18);transition:transform .2s ease,box-shadow .2s ease}
+.findit-contact-poster:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(87,68,210,.28)}
+@media(max-width:520px){.findit-poster-profile{padding:12px;gap:10px}.findit-poster-avatar{width:46px;height:46px;flex-basis:46px}.findit-poster-badge{display:none}.findit-contact-poster{width:100%;justify-content:center}}
