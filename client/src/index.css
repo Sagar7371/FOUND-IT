@@ -1097,3 +1097,9 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 @keyframes findit-spin{to{transform:rotate(360deg)}}
 @media(max-width:640px){.findit-assistant-root{right:13px;bottom:13px}.findit-natural-search{padding:14px}.findit-natural-search>div{flex-direction:column}.findit-natural-search>div button{justify-content:center}.findit-chat-messages article{max-width:90%}.nav-feature-link{display:none}}
 @media(prefers-reduced-motion:reduce){.findit-bookmark,.findit-assistant-launch,.nav-feature-link{transition:none}.findit-spin{animation:none}}
+
+.findit-dashboard-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.findit-dashboard-tabs button{border:1px solid #e0e3ef;border-radius:999px;background:#fff;color:#52617c;padding:9px 15px;font-weight:700;cursor:pointer}
+.findit-dashboard-tabs button:hover{border-color:#a99aed;color:#5c43c5}
+.findit-dashboard-tabs button.active{background:#eeeaff;border-color:#a99aed;color:#593dc9}
+.findit-dashboard-tabs button:focus-visible,.findit-bookmark:focus-visible,.findit-assistant-launch:focus-visible{outline:3px solid #3987ff;outline-offset:3px}
