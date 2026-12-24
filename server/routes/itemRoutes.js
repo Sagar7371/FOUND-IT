@@ -1,9 +1,10 @@
 import { Router } from "express";
-import { createItem, deleteItem, getItem, listCategories, listItems, listMyItems, updateItem } from "../controllers/itemController.js";
+import { createItem, deleteItem, getItem, getPublicOverview, listCategories, listItems, listMyItems, updateItem } from "../controllers/itemController.js";
 import { protect } from "../middleware/authMiddleware.js";
 import { uploadItemImage } from "../middleware/uploadMiddleware.js";
 
 const router = Router();
+router.get("/overview", getPublicOverview);
 router.get("/categories", listCategories);
 router.get("/", listItems);
 router.get("/mine", protect, listMyItems);
