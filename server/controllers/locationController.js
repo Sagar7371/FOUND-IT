@@ -1,19 +1,29 @@
 const cache = new Map();
 const CACHE_TTL = 10 * 60 * 1000;
+let providerQueue = Promise.resolve();
+let lastProviderRequestAt = 0;
 
 async function nominatim(path) {
   const cached = cache.get(path);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
-  const response = await fetch(`https://nominatim.openstreetmap.org${path}`, {
-    headers: {
-      "Accept": "application/json",
-      "Accept-Language": "en",
-      "User-Agent": "FindIt-LostAndFound/1.0 (location search)"
-    },
-    signal: AbortSignal.timeout(8000)
-  });
-  if (!response.ok) throw new Error(`Location provider returned ${response.status}`);
-  const value = await response.json();
+  const request = async () => {
+    const wait = Math.max(0, 1100 - (Date.now() - lastProviderRequestAt));
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    lastProviderRequestAt = Date.now();
+    const response = await fetch(`https://nominatim.openstreetmap.org${path}`, {
+      headers: {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "User-Agent": "FindIt-LostAndFound/1.0 (location search)"
+      },
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error(`Location provider returned ${response.status}`);
+    return response.json();
+  };
+  const pending = providerQueue.then(request, request);
+  providerQueue = pending.catch(() => {});
+  const value = await pending;
   cache.set(path, { value, expiresAt: Date.now() + CACHE_TTL });
   if (cache.size > 500) cache.delete(cache.keys().next().value);
   return value;
