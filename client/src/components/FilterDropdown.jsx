@@ -36,7 +36,7 @@ export default function FilterDropdown({ label, value, options, onChange, classN
     }
   }
 
-  return <div className={`filter-select-label custom-filter ${className}`} ref={rootRef}>
+  return <div className={`filter-select-label custom-filter ${open ? "is-open" : ""} ${className}`} ref={rootRef}>
     <span>{label}</span>
     <button type="button" className="filter-dropdown-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={id} onClick={() => { setActive(selectedIndex); setOpen(value => !value); }} onKeyDown={handleKeyDown}>
       <span>{options[selectedIndex]?.label ?? "Select"}</span><ChevronDown size={16}/>
