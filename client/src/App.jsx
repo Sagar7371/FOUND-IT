@@ -53,7 +53,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AppLayout />
+        <FeatureProvider>
+          <AppLayout />
+        </FeatureProvider>
       </AuthProvider>
     </BrowserRouter>
   );
