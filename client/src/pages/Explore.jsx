@@ -5,6 +5,7 @@ import api from "../services/api";
 import ItemCard from "../components/ItemCard";
 import LocationAutocomplete from "../components/LocationAutocomplete";
 import FilterDropdown from "../components/FilterDropdown";
+import DatePicker from "../components/DatePicker";
 import { useAuth } from "../context/AuthContext";
 
 const categories = ["All categories", "Electronics", "Bags & Wallets", "Documents", "Keys", "Clothing", "Jewellery", "Accessories", "Pets", "Books & Stationery", "Other"];
@@ -82,8 +83,8 @@ export default function Explore() {
       <FilterDropdown label="Report type" value={filters.type} options={typeOptions} onChange={value=>updateFilter("type",value)}/>
       <FilterDropdown label="Category" value={filters.category} options={categoryOptions} onChange={value=>updateFilter("category",value)}/>
       <FilterDropdown label="Radius" value={filters.radius} options={radiusOptions} onChange={value=>updateFilter("radius",value)}/>
-      <label className="filter-select-label"><span>From date</span><input className="filter-input" type="date" value={filters.dateFrom} max={filters.dateTo || undefined} onChange={event=>updateFilter("dateFrom",event.target.value)}/></label>
-      <label className="filter-select-label"><span>To date</span><input className="filter-input" type="date" value={filters.dateTo} min={filters.dateFrom || undefined} onChange={event=>updateFilter("dateTo",event.target.value)}/></label>
+      <DatePicker label="From date" value={filters.dateFrom} max={filters.dateTo} onChange={value=>{setFilters(current=>({...current,dateFrom:value,dateTo:current.dateTo&&value&&current.dateTo<value?"":current.dateTo}));setPage(1);}}/>
+      <DatePicker label="To date" value={filters.dateTo} min={filters.dateFrom} onChange={value=>updateFilter("dateTo",value)}/>
       <FilterDropdown label="Sort" value={filters.sort} options={sortOptions} onChange={value=>updateFilter("sort",value)}/>
       <button className="btn btn-primary location-search-submit" type="submit"><SlidersHorizontal size={16}/> Apply filters & search</button>
     </form>
