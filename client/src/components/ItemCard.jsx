@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, CalendarDays, Image as ImageIcon, LockKeyhole, ArrowUpRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import BookmarkButton from "./BookmarkButton";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const API_ORIGIN = API_BASE.replace(/\/api\/?$/, "");
@@ -48,7 +49,7 @@ export default function ItemCard({ item, actions }) {
         </div>
         {Number.isFinite(item.distanceKm) && <div className="item-card-distance"><MapPin size={13}/>{item.distanceKm.toFixed(2)} km away</div>}
         <div className="item-card-actions">
-          <Link to={detailsPath} onClick={openItem} className="item-view-details">View details <ArrowUpRight size={15}/></Link>
+          <Link to={detailsPath} onClick={openItem} className="item-view-details">View details <ArrowUpRight size={15}/></Link><BookmarkButton itemId={item._id} compact/>
           {actions}
         </div>
       </div>
