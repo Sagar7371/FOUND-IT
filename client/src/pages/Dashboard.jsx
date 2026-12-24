@@ -13,11 +13,13 @@ export default function Dashboard() {
   const [summary,setSummary]=useState(null);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
-  const [notice,setNotice]=useState(location.state?.notice || "");\n  const [activityTab,setActivityTab]=useState("all");
+  const [notice,setNotice]=useState(location.state?.notice || "");
+  const [activityTab,setActivityTab]=useState("all");
   async function loadMine(){try{const {data}=await api.get("/user/dashboard");setItems(data.items||[]);setSummary(data.summary||null);}catch(err){setError(err.response?.data?.message||"Could not load your reports.");}finally{setLoading(false);}}
   useEffect(()=>{loadMine();},[]);
   async function removeItem(id){if(!window.confirm("Delete this report permanently?"))return;try{await api.delete(`/items/${id}`);setItems(current=>current.filter(item=>item._id!==id));setNotice("Report deleted.");}catch(err){setError(err.response?.data?.message||"Could not delete report.");}}
-  const resolved=items.filter(item=>item.status==="resolved").length;\n  const visibleItems=items.filter(item=>activityTab==="all"||(activityTab==="lost"&&item.type==="lost"&&item.status==="open")||(activityTab==="found"&&item.type==="found"&&item.status==="open")||(activityTab==="resolved"&&item.status==="resolved"));
+  const resolved=items.filter(item=>item.status==="resolved").length;
+  const visibleItems=items.filter(item=>activityTab==="all"||(activityTab==="lost"&&item.type==="lost"&&item.status==="open")||(activityTab==="found"&&item.type==="found"&&item.status==="open")||(activityTab==="resolved"&&item.status==="resolved"));
   return <main className="dashboard-page section-wrap">
     <div className="dashboard-heading"><div><div className="eyebrow">YOUR WORKSPACE</div><h1>Welcome back, {user?.name?.split(" ")[0]}.</h1><p className="muted">Keep track of your reports and explore community listings.</p></div><Link to="/explore" className="btn btn-outline"><Search size={17}/> Explore items</Link></div>
     {notice&&<p className="success-message">{notice}</p>}{error&&<p className="form-error">{error}</p>}
