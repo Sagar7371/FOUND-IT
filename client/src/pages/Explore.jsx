@@ -55,7 +55,7 @@ export default function Explore() {
   }
 
   useEffect(() => { loadItems(); }, [filters.type, filters.category, filters.sort, page]);
-  function updateFilter(key, value) { setFilters(current => ({ ...current, [key]: value })); }
+  function updateFilter(key, value) { setFilters(current => ({ ...current, [key]: value })); setPage(1); }
   function submitSearch(event) {
     event.preventDefault();
     if (page !== 1) setPage(1);
@@ -79,6 +79,6 @@ export default function Explore() {
     {selectedLocation && <p className="location-selected-note"><MapPin size={15}/> Searching around {selectedLocation.label} · {filters.radius === "any" ? "Any distance" : `${filters.radius} km radius`}</p>}
     {error && <p className="form-error">{error}</p>}
     <div className="listing-heading"><b>{loading ? "Loading reports…" : `${pagination?.total ?? items.length} reports found`}</b>{selectedLocation && <span>Sorted by nearest location</span>}</div>
-    {loading ? <div className="page-loader">Loading community reports…</div> : items.length ? <><div className="items-grid">{items.map(item=><div className="location-result-card" key={item._id}><ItemCard item={item}/>{Number.isFinite(item.distanceKm) && <div className="distance-chip"><MapPin size={13}/>{item.distanceKm.toFixed(2)} km away</div>}</div>)}</div>{pagination?.pages > 1 && <div className="location-pagination"><button type="button" disabled={page <= 1 || loading} onClick={()=>setPage(current=>current-1)}>Previous</button><span>Page {pagination.page} of {pagination.pages}</span><button type="button" disabled={page >= pagination.pages || loading} onClick={()=>setPage(current=>current+1)}>Next</button></div>}</> : <section className="empty-state"><span className="empty-icon"><PackageSearch size={34}/></span><h2>No reports found</h2><p>Try a wider radius, another location or different filters. Reports without saved coordinates won't appear in radius results.</p></section>}
+    {loading ? <div className="page-loader">Loading community reports…</div> : items.length ? <><div className="items-grid">{items.map(item=><div className="location-result-card" key={item._id}><ItemCard item={item}/></div>)}</div>{pagination?.pages > 1 && <div className="location-pagination"><button type="button" disabled={page <= 1 || loading} onClick={()=>setPage(current=>current-1)}>Previous</button><span>Page {pagination.page} of {pagination.pages}</span><button type="button" disabled={page >= pagination.pages || loading} onClick={()=>setPage(current=>current+1)}>Next</button></div>}</> : <section className="empty-state"><span className="empty-icon"><PackageSearch size={34}/></span><h2>No reports found</h2><p>Try a wider radius, another location or different filters. Reports without saved coordinates won't appear in radius results.</p></section>}
   </main>;
 }
