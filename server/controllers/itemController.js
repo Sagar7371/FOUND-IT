@@ -67,6 +67,34 @@ export async function createItem(req, res, next) {
   } catch (error) { next(error); }
 }
 
+
+export async function getPublicOverview(req, res, next) {
+  try {
+    const [totalReports, lostItems, foundItems, successfullyReunited, categoryCounts, recentItems] = await Promise.all([
+      Item.countDocuments(),
+      Item.countDocuments({ type: "lost" }),
+      Item.countDocuments({ type: "found" }),
+      Item.countDocuments({ status: "resolved" }),
+      Item.aggregate([
+        { $group: { _id: "$category", count: { $sum: 1 } } },
+        { $sort: { _id: 1 } }
+      ]),
+      Item.find({ status: "open" })
+        .select("-contactPhone")
+        .populate("owner", "name")
+        .sort({ createdAt: -1 })
+        .limit(8)
+        .lean()
+    ]);
+    res.json({
+      success: true,
+      stats: { totalReports, lostItems, foundItems, successfullyReunited },
+      categories: categoryCounts.filter(entry => entry._id).map(entry => ({ name: entry._id, count: entry.count })),
+      recentItems
+    });
+  } catch (error) { next(error); }
+}
+
 export async function listCategories(req, res, next) {
   try {
     const categories = await Item.distinct("category");
