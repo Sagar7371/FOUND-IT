@@ -58,7 +58,10 @@ export default function Explore() {
 
   useEffect(() => {
     api.get("/items/categories").then(({ data }) => {
-      if (Array.isArray(data.categories)) {\n        const merged = [...new Set([...categories.slice(1), ...data.categories.filter(Boolean)])];\n        setAvailableCategories(merged);\n      }
+      if (Array.isArray(data.categories)) {
+        const merged = [...new Set([...categories.slice(1), ...data.categories.filter(Boolean)])];
+        setAvailableCategories(merged);
+      }
     }).catch(() => {});
   }, []);
 
