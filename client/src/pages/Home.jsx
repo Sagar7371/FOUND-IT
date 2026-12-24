@@ -37,7 +37,7 @@ const benefits = [
   { icon: Users, title: "Community-powered", text: "Bring local communities, campuses and public places together." }
 ];
 
-const emptyStats = { totalReports: 0, lostItems: 0, foundItems: 0, successfullyReunited: 0 };
+const emptyStats = { totalReports: 0, lostItems: 0, foundItems: 0, resolvedReports: 0 };
 
 export default function Home() {
   const { user } = useAuth();
@@ -90,7 +90,7 @@ export default function Home() {
     { label: "Total reports", value: overview.stats.totalReports, icon: Package },
     { label: "Lost items", value: overview.stats.lostItems, icon: Search },
     { label: "Found items", value: overview.stats.foundItems, icon: CheckCircle2 },
-    { label: "Successfully reunited", value: overview.stats.successfullyReunited, icon: HeartHandshake }
+    { label: "Resolved reports", value: overview.stats.resolvedReports, icon: CheckCircle2 }
   ];
 
   return <main className="aurora-home" id="top">
