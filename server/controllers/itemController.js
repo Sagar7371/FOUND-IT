@@ -80,7 +80,7 @@ export async function getPublicOverview(req, res, next) {
         { $sort: { _id: 1 } }
       ]),
       Item.find({ status: "open" })
-        .select("-contactPhone")
+        .select("-contactPhone -identifyingDetails")
         .populate("owner", "name")
         .sort({ createdAt: -1 })
         .limit(8)
@@ -163,7 +163,7 @@ export async function listItems(req, res, next) {
       query = query.sort({ createdAt: -1 });
     }
     const [items, total] = await Promise.all([
-      query.select("-contactPhone").populate("owner", "name").skip((pageNumber - 1) * pageSize).limit(pageSize).lean(),
+      query.select("-contactPhone -identifyingDetails").populate("owner", "name").skip((pageNumber - 1) * pageSize).limit(pageSize).lean(),
       Item.countDocuments(countFilter)
     ]);
     const enriched = hasCoordinates ? items.map(item => ({
@@ -177,7 +177,7 @@ export async function listItems(req, res, next) {
 export async function getItem(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ success: false, message: "Item not found." });
-    const item = await Item.findById(req.params.id).select("-contactPhone").populate("owner", "name");
+    const item = await Item.findById(req.params.id).select("-contactPhone -identifyingDetails").populate("owner", "name");
     if (!item) return res.status(404).json({ success: false, message: "Item not found." });
     res.json({ success: true, item });
   } catch (error) { next(error); }
