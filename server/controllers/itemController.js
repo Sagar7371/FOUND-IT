@@ -67,7 +67,14 @@ export async function createItem(req, res, next) {
   } catch (error) { next(error); }
 }
 
-export async function listCategories(req, res, next) {\n  try {\n    const categories = await Item.distinct("category");\n    res.json({ success: true, categories: categories.filter(Boolean).sort((a, b) => a.localeCompare(b)) });\n  } catch (error) { next(error); }\n}\n\nexport async function listItems(req, res, next) {
+export async function listCategories(req, res, next) {
+  try {
+    const categories = await Item.distinct("category");
+    res.json({ success: true, categories: categories.filter(Boolean).sort((a, b) => a.localeCompare(b)) });
+  } catch (error) { next(error); }
+}
+
+export async function listItems(req, res, next) {
   try {
     const { type, category, location, q, sort = "newest", page = "1", limit = "12", lat, lng, radius, dateFrom, dateTo } = req.query;
     const filter = { status: "open" };
