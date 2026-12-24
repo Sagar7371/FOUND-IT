@@ -7,7 +7,32 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);\n  const dashboardPath = user?.role === "admin" ? "/admin" : "/dashboard";\n  const isDashboardPath = location.pathname === "/dashboard" || location.pathname.startsWith("/dashboard/") || location.pathname === "/admin" || location.pathname.startsWith("/admin/");\n  useEffect(() => {\n    if (!isDashboardPath) {\n      const current = location.pathname + location.search + location.hash;\n      sessionStorage.setItem("findit-return-after-dashboard", current);\n    }\n  }, [location.pathname, location.search, location.hash, isDashboardPath]);\n\n  function handleAvatarClick(event) {\n    event.preventDefault();\n    closeMenu();\n    if (isDashboardPath) {\n      const returnTo = sessionStorage.getItem("findit-return-after-dashboard");\n      if (returnTo && returnTo !== location.pathname + location.search + location.hash) {\n        sessionStorage.removeItem("findit-return-after-dashboard");\n        navigate(returnTo);\n      } else {\n        navigate("/");\n      }\n    } else {\n      sessionStorage.setItem("findit-return-after-dashboard", location.pathname + location.search + location.hash);\n      navigate(dashboardPath);\n    }\n  }
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dashboardPath = user?.role === "admin" ? "/admin" : "/dashboard";
+  const isDashboardPath = location.pathname === "/dashboard" || location.pathname.startsWith("/dashboard/") || location.pathname === "/admin" || location.pathname.startsWith("/admin/");
+  useEffect(() => {
+    if (!isDashboardPath) {
+      const current = location.pathname + location.search + location.hash;
+      sessionStorage.setItem("findit-return-after-dashboard", current);
+    }
+  }, [location.pathname, location.search, location.hash, isDashboardPath]);
+
+  function handleAvatarClick(event) {
+    event.preventDefault();
+    closeMenu();
+    if (isDashboardPath) {
+      const returnTo = sessionStorage.getItem("findit-return-after-dashboard");
+      if (returnTo && returnTo !== location.pathname + location.search + location.hash) {
+        sessionStorage.removeItem("findit-return-after-dashboard");
+        navigate(returnTo);
+      } else {
+        navigate("/");
+      }
+    } else {
+      sessionStorage.setItem("findit-return-after-dashboard", location.pathname + location.search + location.hash);
+      navigate(dashboardPath);
+    }
+  }
   const [darkMode, setDarkMode] = useState(() => typeof window !== "undefined" && localStorage.getItem("findit-theme") === "dark");
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
