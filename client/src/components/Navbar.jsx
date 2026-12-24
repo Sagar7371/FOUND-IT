@@ -7,7 +7,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);\n  const dashboardPath = user?.role === "admin" ? "/admin" : "/dashboard";\n  const isDashboardPath = location.pathname === "/dashboard" || location.pathname.startsWith("/dashboard/") || location.pathname === "/admin" || location.pathname.startsWith("/admin/");\n  useEffect(() => {\n    if (!isDashboardPath) {\n      const current = location.pathname + location.search + location.hash;\n      sessionStorage.setItem("findit-return-after-dashboard", current);\n    }\n  }, [location.pathname, location.search, location.hash, isDashboardPath]);\n\n  function handleAvatarClick(event) {\n    event.preventDefault();\n    closeMenu();\n    if (isDashboardPath) {\n      const returnTo = sessionStorage.getItem("findit-return-after-dashboard");\n      if (returnTo && returnTo !== location.pathname + location.search + location.hash) {\n        sessionStorage.removeItem("findit-return-after-dashboard");\n        navigate(returnTo);\n      } else {\n        navigate("/");\n      }\n    } else {\n      sessionStorage.setItem("findit-return-after-dashboard", location.pathname + location.search + location.hash);\n      navigate(dashboardPath);\n    }\n  }
   const [darkMode, setDarkMode] = useState(() => typeof window !== "undefined" && localStorage.getItem("findit-theme") === "dark");
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
@@ -62,7 +62,7 @@ export default function Navbar() {
           {user ? <>
             <Link className="nav-feature-link" to="/saved" title="Saved reports"><Bookmark size={17}/></Link>
             <Link className="nav-feature-link" to="/inbox" title="Inbox"><MessageCircle size={17}/></Link>
-            <Link className="nav-user" to={user.role === "admin" ? "/admin" : "/dashboard"} title={`Signed in as ${user.name}`}>
+            <button type="button" className="nav-user" onClick={handleAvatarClick} title={isDashboardPath ? "Return to previous page" : `Open dashboard for ${user.name}`} aria-label={isDashboardPath ? "Return to previous page" : `Open dashboard for ${user.name}`}>
               <span className="findit-profile-avatar">{avatarSrc ? <img src={avatarSrc} alt={`${user.name} profile`}/> : (initials || <UserRound size={17}/>)}</span>
               <span>{(user.name || "User").split(" ")[0]}</span>
             </Link>
